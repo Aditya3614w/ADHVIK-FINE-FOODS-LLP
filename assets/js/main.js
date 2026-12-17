@@ -100,7 +100,7 @@ document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Da
 /* ---------- Enquiry modal ---------- */
 const modal = document.querySelector("#enquiry-modal");
 
-function openEnquiry(product) {
+function openEnquiry(product, category, trigger) {
   if (!modal || typeof modal.showModal !== "function") return false;
   const form = modal.querySelector("form");
   const status = form.querySelector(".form-status");
@@ -110,6 +110,8 @@ function openEnquiry(product) {
   modal.querySelector(".modal__done")?.remove();
   const interest = form.querySelector("[name=interest]");
   if (interest) interest.value = product || "";
+  form.querySelector("[name=category]").value = category || "";
+  form.querySelector("[name=trigger]").value = trigger || "Pop-up form";
   modal.showModal();
   document.body.classList.add("modal-open");
   setTimeout(() => form.querySelector("[name=name]")?.focus(), 50);
@@ -129,7 +131,7 @@ function openEnquiry(product) {
       pageForm.querySelector("[name=name]")?.focus({ preventScroll: true });
       return;
     }
-    if (openEnquiry(trigger.dataset.enquire)) e.preventDefault();
+    if (openEnquiry(trigger.dataset.enquire, trigger.dataset.category, trigger.dataset.trigger)) e.preventDefault();
   });
   modal.addEventListener("close", () => document.body.classList.remove("modal-open"));
   modal.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => modal.close()));
@@ -140,8 +142,12 @@ function openEnquiry(product) {
 (() => {
   const form = document.querySelector("#enquiry-form");
   if (!form) return;
-  const interest = new URLSearchParams(window.location.search).get("interest");
-  if (interest) form.querySelector("[name=interest]").value = interest;
+  const params = new URLSearchParams(window.location.search);
+  const interest = params.get("interest");
+  if (interest) {
+    form.querySelector("[name=interest]").value = interest;
+    form.querySelector("[name=trigger]").value = "Contact page form (from product link)";
+  }
 })();
 
 /* ---------- Enquiry submit (modal + contact page) ---------- */
@@ -154,7 +160,9 @@ function enquiryText(data) {
     `Email: ${data.email}`,
     `Phone / WhatsApp: ${data.phone}`,
     `Country / city: ${data.country}`,
-    `Product / category: ${data.interest || "-"}`,
+    `Product enquired: ${data.interest || "-"}`,
+    `Category: ${data.category || "-"}`,
+    `Triggered from: ${data.trigger || "-"}`,
     `Quantity: ${data.quantity || "-"}`,
     "",
     "Message:",
@@ -214,7 +222,9 @@ function showSuccess(form, data) {
     status.className = "form-status form-status--ok is-visible";
     status.textContent = `Thank you, ${first}! Your enquiry has been sent — our team will get back to you shortly.`;
   }
+  const keepTrigger = form.querySelector("[name=trigger]").value;
   form.reset();
+  form.querySelector("[name=trigger]").value = keepTrigger;
 }
 
 document.querySelectorAll(".enquiry-form").forEach(form => {
@@ -229,7 +239,8 @@ document.querySelectorAll(".enquiry-form").forEach(form => {
     const fd = new FormData(form);
     if (fd.get("website")) return; // spam trap
     const data = Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v).trim()]));
-    data.source = form.dataset.source || "Website";
+    // If the visitor typed a product themselves, keep the trigger but note it.
+    if (!data.trigger) data.trigger = form.dataset.source || "Website";
     data.page = window.location.pathname.split("/").pop() || "index.html";
     const body = enquiryText(data);
 

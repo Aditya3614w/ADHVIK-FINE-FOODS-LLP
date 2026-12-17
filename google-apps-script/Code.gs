@@ -10,9 +10,13 @@
 
 // 1) Change this to the inbox that should receive enquiries.
 //    Several addresses can be separated by commas.
-const NOTIFY_EMAIL = "you@example.com";
+const NOTIFY_EMAIL = "aks.aditya2017@gmail.com";
 
-// 2) Optional: the tab name the enquiries are written to.
+// 2) The Google Sheet that receives enquiries (the long ID in its address).
+//    Leave "" if this script was opened from the Sheet (Extensions → Apps Script).
+const SHEET_ID = "1ZiJ1J0wlwLm45mdhC72SNMi7xRKdcHwv-KX2Kq6PsMI";
+
+// 3) Optional: the tab name the enquiries are written to.
 const SHEET_NAME = "Enquiries";
 
 const COLUMNS = [
@@ -22,10 +26,11 @@ const COLUMNS = [
   ["email", "Email"],
   ["phone", "Phone / WhatsApp"],
   ["country", "Country / city"],
-  ["interest", "Product / category"],
+  ["interest", "Product enquired"],
+  ["category", "Category"],
+  ["trigger", "Triggered from"],
   ["quantity", "Quantity"],
   ["message", "Message"],
-  ["source", "Form"],
   ["page", "Page"]
 ];
 
@@ -62,7 +67,7 @@ function doGet() {
 }
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
@@ -91,7 +96,7 @@ function sendEmail_(p) {
     to: NOTIFY_EMAIL,
     replyTo: p.email,
     name: "Adhvik Fine Foods Website",
-    subject: `New enquiry: ${p.interest || "General"} — ${p.company || p.name}`,
+    subject: `New enquiry: ${p.interest || "General"} (${p.trigger || "website"}) — ${p.company || p.name}`,
     htmlBody: html
   });
 }
@@ -115,6 +120,7 @@ function testSetup() {
   doPost({ parameter: {
     name: "Test Enquiry", email: "test@example.com", phone: "+91 00000 00000",
     country: "New Delhi", interest: "Schezwan Sauce 1 kg", quantity: "10 cartons",
-    message: "This is a test from the setup script.", source: "Setup test", page: "-"
+    category: "Specialised Sauces", trigger: "Setup test",
+    message: "This is a test from the setup script.", page: "-"
   }});
 }

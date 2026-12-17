@@ -2,6 +2,7 @@
 """Generates the static HTML pages for the Adhvik Fine Foods LLP site."""
 from pathlib import Path
 import html
+import re
 
 OUT = Path(__file__).resolve().parent.parent
 
@@ -156,7 +157,7 @@ def price_section():
                 f'<td class="c-num c-price" data-l="Offered price">₹{money(price)}</td>'
                 f'<td class="c-num c-mrp" data-l="MRP"><s>₹{money(mrp)}</s> <span class="off">{off}% off</span></td>'
                 f'<td class="c-num" data-l="GST">{gst}%</td>'
-                f'<td class="c-act"><a class="btn btn--navy btn--xs" href="contact.html" data-enquire="{html.escape(name)}">Enquire</a></td>'
+                f'<td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest={html.escape(name).replace(" ", "+")}" data-enquire="{html.escape(name)}" data-category="{html.escape(cat)}" data-trigger="Price list — Enquire button">Enquire</a></td>'
                 f'</tr>')
     return f"""
 <section class="section section--tight price-section" id="availability">
@@ -179,7 +180,7 @@ def price_section():
         <thead><tr><th scope="col">S.No</th><th scope="col">Product name</th><th scope="col">Primary pack</th><th scope="col">Carton size</th><th scope="col" class="c-num">Offered price</th><th scope="col" class="c-num">MRP</th><th scope="col" class="c-num">GST</th><th scope="col"><span class="sr-only">Enquire</span></th></tr></thead>
         <tbody>{''.join(rows)}</tbody>
       </table>
-      <p class="price-empty" hidden>No products match your search. <button type="button" class="link-btn" data-enquire="">Ask us about it</button></p>
+      <p class="price-empty" hidden>No products match your search. <button type="button" class="link-btn" data-enquire="" data-trigger="Price list — search with no results">Ask us about it</button></p>
     </div>
     <p class="price-note"><strong>Sample prices</strong> shown for illustration only — final prices, MOQs and export (FOB/CIF) quotes on request. {n} products listed.</p>
   </div>
@@ -210,15 +211,6 @@ def head(title, desc, page):
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="topbar">
-  <div class="container">
-    <a class="topbar__item" href="{MAPS_URL}" target="_blank" rel="noopener">{I['pin']}LG-5, Ganpati Bhawan, Ansari Road, Darya Ganj, New Delhi</a>
-    <div class="topbar__right">
-      <span class="topbar__item">{I['globe']}Exporters &amp; Representatives</span>
-      <span class="topbar__item topbar__langs">{I['lang']}Labels in <span>EN · FR · AR</span></span>
-    </div>
-  </div>
-</div>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html" aria-label="Adhvik Fine Foods LLP — home">
@@ -228,7 +220,7 @@ def head(title, desc, page):
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">{I['menu']}</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       {''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == page else ""}>{t}</a>' for h, t in NAV)}
-      <a class="btn btn--primary btn--sm" href="contact.html" data-enquire="">Request a quote</a>
+      <a class="btn btn--primary btn--sm" href="contact.html" data-enquire="" data-trigger="Header — Request a quote">Request a quote</a>
     </nav>
   </div>
 </header>
@@ -252,6 +244,8 @@ def enquiry_fields(prefix, with_interest_select=False):
           </div>
           <div class="field field--full"><label for="{prefix}quantity">Quantity required</label><input id="{prefix}quantity" name="quantity" type="text" placeholder="e.g. 50 cartons / 1 container" maxlength="80"></div>
           <div class="field field--full"><label for="{prefix}message">Message</label><textarea id="{prefix}message" name="message" maxlength="2000" placeholder="Pack sizes, label language, delivery location…"></textarea></div>
+          <input type="hidden" name="category" value="">
+          <input type="hidden" name="trigger" value="{'Contact page form' if prefix == 'c-' else 'Pop-up form'}">
           <div class="hp" aria-hidden="true"><label for="{prefix}website">Website</label><input id="{prefix}website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         </div>"""
 
@@ -276,7 +270,7 @@ def modal_html():
     </form>
   </div>
 </dialog>
-<a class="fab" href="contact.html" data-enquire="" aria-label="Contact us">{I['mail']}<span>Contact us</span></a>
+<a class="fab" href="contact.html" data-enquire="" data-trigger="Floating Contact us button" aria-label="Contact us">{I['mail']}<span>Contact us</span></a>
 """
 
 
@@ -331,17 +325,17 @@ def footer():
 
 def cta_band():
     return f"""
-<section class="section--tight" style="padding-bottom:clamp(4rem,8vw,6rem)">
+<section class="section section--cta">
   <div class="container">
     <div class="cta-band reveal">
       <div style="position:relative;z-index:1">
         <span class="eyebrow">Let's work together</span>
-        <h2>Your brand. Our kitchens. <em class="accent" style="color:var(--butter)">Shipped worldwide.</em></h2>
+        <h2>Your brand. Our kitchens. <em>Shipped worldwide.</em></h2>
         <p>Tell us your market, pack size and label language — we'll come back with samples and a quotation.</p>
       </div>
       <div class="cta-band__actions">
-        <a class="btn btn--primary" href="contact.html" data-enquire="">Start an enquiry {I['arrow']}</a>
-        <a class="btn btn--outline-light" href="products.html">Browse catalogue</a>
+        <a class="btn btn--primary" href="contact.html" data-enquire="" data-trigger="Call to action — Start an enquiry">Start an enquiry {I['arrow']}</a>
+        <a class="link-arrow link-arrow--light" href="products.html">Browse catalogue {I['arrow']}</a>
       </div>
     </div>
   </div>
@@ -377,7 +371,6 @@ def service_cards():
 
 # ================================================================ HOME
 def page_home():
-    ticker_items = "".join(f"<li>{c['name']}</li>" for c in CATS)
     cat_cards = []
     for n, c in enumerate(CATS):
         wide = " cat-card--wide" if n in (0, 1) else ""
@@ -398,45 +391,34 @@ def page_home():
 
     body = f"""
 <section class="hero">
-  <div class="container">
+  <div class="container hero__grid">
     <div class="hero__copy">
-      <span class="hero__badge"><b>EXPORT</b> Indian food products, delivered globally</span>
-      <h1>The taste of India, <span class="accent">bottled</span> for the world.</h1>
-      <p class="hero__lead">Adhvik Fine Foods LLP brings a delectable range of sauces, chutneys, pickles, cooking pastes, honey and syrups to importers, retailers and food-service partners worldwide — under your brand or ours.</p>
+      <p class="eyebrow">Exporters &amp; Representatives · New Delhi</p>
+      <h1>The taste of India, <em>bottled for the world.</em></h1>
+      <p class="hero__lead">Sauces, chutneys, pickles, cooking pastes, honey and syrups for importers, retailers and food-service partners worldwide — under your brand or ours.</p>
       <div class="hero__ctas">
-        <a class="btn btn--primary" href="products.html">Explore our products {I['arrow']}</a>
-        <a class="btn btn--ghost" href="services.html">Private label services</a>
-      </div>
-      <div class="hero__trust">
-        <p>Made in certified facilities</p>
-        {trust}
+        <a class="btn btn--primary" href="#availability">View price list</a>
+        <a class="link-arrow" href="products.html">Explore the catalogue {I['arrow']}</a>
       </div>
     </div>
-    <div class="hero__visual" aria-hidden="true">
-      <div class="hero__arch"><img src="assets/img/spice-market.webp" alt="" fetchpriority="high"></div>
-      <div class="hero__ring"><img src="assets/img/indian-chutneys.webp" alt=""></div>
-      <div class="hero__logo-seal"><img src="assets/img/logo-mark.png" alt=""></div>
-      <div class="float-card float-card--a"><div class="float-card__icon">{I['lang']}</div><div><strong>EN · FR · AR labels</strong><span>More languages on volume</span></div></div>
-      <div class="float-card float-card--b"><div class="float-card__icon">{I['leaf']}</div><div><strong>Jain option</strong><span>No onion, no garlic chutneys</span></div></div>
-    </div>
+    <figure class="hero__media">
+      <img src="assets/img/spice-market.webp" alt="Colourful Indian spices" fetchpriority="high">
+      <figcaption>{len(CATS)} categories · {TOTAL}+ products · 8 g to 5 kg packs</figcaption>
+    </figure>
+  </div>
+  <div class="container hero__trust">
+    <span>Made in certified facilities</span>
+    <div>{trust}</div>
   </div>
 </section>
-
-<div class="ticker" aria-label="Product categories">
-  <div class="ticker__track"><ul>{ticker_items}</ul><ul aria-hidden="true">{ticker_items}</ul></div>
-</div>
 {price_section()}
 
 <section class="section" id="about">
   <div class="container split">
-    <div class="media-stack reveal">
-      <div class="media-stack__main"><img src="assets/img/pulses.webp" alt="Bowls of colourful Indian lentils and pulses" loading="lazy"></div>
-      <div class="media-stack__sub"><img src="assets/img/mango-chutney.webp" alt="Mango chutney with fresh cut mango" loading="lazy"></div>
-      <div class="media-stack__tag">Exporters &amp; Representatives<small>New Delhi, India</small></div>
-    </div>
+    <figure class="about__media reveal"><img src="assets/img/pulses.webp" alt="Bowls of colourful Indian lentils and pulses" loading="lazy"></figure>
     <div class="reveal">
       <span class="eyebrow">About us</span>
-      <h2>Delectable Indian food, <em class="accent">delivered globally</em></h2>
+      <h2>Delectable Indian food, <em>delivered globally</em></h2>
       <p>At Adhvik Fine Foods LLP, we aim to deliver the delectable range of Indian food products to the world. From our base in New Delhi we work as exporters and representatives — connecting certified Indian manufacturing with importers, distributors, retailers and food-service businesses abroad.</p>
       <p>Whether you need a ready range under our label, your own private-label brand, or a product built to your recipe, we handle it end to end — including labels in the language of your market.</p>
       <div class="stats">
@@ -518,7 +500,11 @@ def page_products():
         chips.append(f'<button class="chip" type="button" data-filter="{g}" aria-pressed="{"true" if g == "all" else "false"}">{label}<span class="count">{n}</span></button>')
     blocks = []
     for c in CATS:
-        items = "".join(f"<li>{it}</li>" for it in c["items"])
+        def _plain(t):
+            return re.sub(r"<[^>]+>", "", t).replace("&amp;", "&").replace("— ", "").strip()
+        items = "".join(
+            f'<li><span>{it}</span><button type="button" class="li-enquire" data-enquire="{html.escape(_plain(it) if c["id"] != "honey" else "Honey " + _plain(it))}" data-category="{c["name"]}" data-trigger="Products page — product list">Enquire</button></li>'
+            for it in c["items"])
         if c["sizes"]:
             sizes = '<span class="product-meta__label">Available in</span>' + "".join(f'<span class="size-pill">{s}</span>' for s in c["sizes"])
         else:
@@ -534,7 +520,7 @@ def page_products():
     <div class="product-meta">{sizes}</div>
     {jain}
     <div class="product-block__foot">
-      <a class="btn btn--primary btn--sm" href="contact.html?interest={c['name'].replace(' ','+').replace('&','%26')}" data-enquire="{c['name']}">Enquire about {c['name']} {I['arrow']}</a>
+      <a class="btn btn--primary btn--sm" href="contact.html?interest={c['name'].replace(' ','+').replace('&','%26')}" data-enquire="{c['name']}" data-category="{c['name']}" data-trigger="Products page — Enquire about range">Enquire about {c['name']} {I['arrow']}</a>
       <a class="btn btn--ghost btn--sm" href="services.html#private-label">Private label this range</a>
     </div>
   </div>
