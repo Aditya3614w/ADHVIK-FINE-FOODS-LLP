@@ -205,9 +205,9 @@ def head(title, desc, page):
   <meta property="og:image" content="assets/img/hero-produce.webp">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/logo-mark.png">
-  <link rel="preload" href="assets/fonts/open-sauce-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=202612180100">
+  <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=202612180120">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -220,6 +220,7 @@ def head(title, desc, page):
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">{I['menu']}</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       {''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == page else ""}>{t}</a>' for h, t in NAV)}
+      <a class="btn btn--line btn--sm" href="services.html#private-label" data-enquire="Private label" data-category="Private label" data-trigger="Header — Private label button">Private label</a>
       <a class="btn btn--primary btn--sm" href="contact.html" data-enquire="" data-trigger="Header — Request a quote">Request a quote</a>
     </nav>
   </div>
@@ -317,7 +318,7 @@ def footer():
   </div>
 </footer>
 {modal_html()}
-<script src="assets/js/main.js?v=202612180100" defer></script>
+<script src="assets/js/main.js?v=202612180120" defer></script>
 </body>
 </html>
 """
@@ -445,6 +446,27 @@ def page_home():
   </div>
 </section>
 
+<section class="section" id="private-label">
+  <div class="container pl-band">
+    <figure class="pl-band__media reveal"><img src="assets/img/pickles.webp" alt="Branded portion cups of mixed vegetable pickle" loading="lazy"></figure>
+    <div class="reveal">
+      <span class="eyebrow">Private label</span>
+      <h2>Launch your own brand of <em>Indian sauces &amp; chutneys.</em></h2>
+      <p>Pick from our {len(CATS)}-category range or share your own recipe. We produce, pack and label it under your brand — ready for your shelves or kitchens.</p>
+      <ul class="pl-points">
+        <li>Your brand on every pack</li>
+        <li>Labels in English, French &amp; Arabic</li>
+        <li>Your recipe, or ours</li>
+        <li>8 g sachets to 5 kg packs</li>
+      </ul>
+      <div class="pl-actions">
+        <a class="btn btn--primary" href="contact.html?interest=Private+label" data-enquire="Private label" data-category="Private label" data-trigger="Home — Private label banner">Start your private label {I['arrow']}</a>
+        <a class="link-arrow" href="services.html#private-label">How it works {I['arrow']}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="range">
   <div class="container">
     <div class="section-head section-head--center reveal">
@@ -525,6 +547,10 @@ def page_products():
     </div>
   </div>
 </article>""")
+    pl_strip = f"""<aside class="pl-strip reveal">
+  <div><strong>Want these under your own brand?</strong><p>Every range here is available for private label, with labels in English, French or Arabic.</p></div>
+  <a class="btn btn--primary" href="contact.html?interest=Private+label" data-enquire="Private label" data-category="Private label" data-trigger="Products page — Private label banner">Start your private label {I['arrow']}</a>
+</aside>"""
     body = f"""
 <section class="page-hero">
   <div class="page-hero__bg"><img src="assets/img/hero-produce.webp" alt=""></div>
@@ -537,7 +563,7 @@ def page_products():
 </section>
 <div class="filter-bar" id="catalogue"><div class="container" role="toolbar" aria-label="Filter categories">{''.join(chips)}</div></div>
 <section class="section" style="padding-top:clamp(2rem,4vw,3rem)">
-  <div class="container">{''.join(blocks)}</div>
+  <div class="container">{''.join(blocks[:3])}{pl_strip}{''.join(blocks[3:])}</div>
 </section>
 {cta_band()}
 """
@@ -566,6 +592,7 @@ def page_services():
         <h2>We deliver under your brand</h2>
         <p>Build your own sauce, chutney or syrup line without building a factory. Choose from our catalogue and we'll produce and pack it under your brand identity.</p>
         <ul class="ticks"><li>Any range from our {len(CATS)}-category catalogue</li><li>Retail and food-service pack formats</li><li>Produced in certified manufacturing facilities</li></ul>
+        <p style="margin-top:1.8rem"><a class="btn btn--primary" href="contact.html?interest=Private+label" data-enquire="Private label" data-category="Private label" data-trigger="Services page — Private label section">Start your private label {I['arrow']}</a></p>
       </div>
     </div>
     <div class="feature-row reveal" id="labels">
