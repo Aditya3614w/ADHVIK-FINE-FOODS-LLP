@@ -207,7 +207,7 @@ def head(title, desc, page):
   <link rel="apple-touch-icon" href="assets/img/logo-mark.png">
   <link rel="preload" href="assets/fonts/open-sauce-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612180100">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -317,7 +317,7 @@ def footer():
   </div>
 </footer>
 {modal_html()}
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=202612180100" defer></script>
 </body>
 </html>
 """
