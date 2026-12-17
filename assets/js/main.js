@@ -1,18 +1,21 @@
-/* Adhvik Fine Foods LLP — small progressive enhancements. The site works without JS. */
+/* Adhvik Fine Foods LLP — progressive enhancements. Every page still works without JS. */
 
 /* ------------------------------------------------------------------
-   CONTACT SETTINGS — fill these in once and the enquiry form will
-   open the visitor's email app / WhatsApp with the enquiry pre-filled.
-   Leave blank and the form will show the enquiry text to copy instead.
+   ENQUIRY SETTINGS
+   sheetEndpoint: the Google Apps Script web-app URL (see README →
+   "Enquiries to Google Sheet + email"). When set, every enquiry is
+   saved to your Google Sheet and emailed to you automatically.
+   email / whatsapp: shown to visitors as a fallback if sending fails.
    ------------------------------------------------------------------ */
 const CONTACT = {
-  email: "",      // e.g. "sales@yourdomain.com"
-  whatsapp: ""    // international format, digits only, e.g. "919876543210"
+  sheetEndpoint: "", // e.g. "https://script.google.com/macros/s/XXXXXXXX/exec"
+  email: "",         // e.g. "sales@yourdomain.com"
+  whatsapp: ""       // digits only, with country code, e.g. "919876543210"
 };
 
 document.documentElement.classList.remove("no-js");
 
-/* Mobile navigation */
+/* ---------- Mobile navigation ---------- */
 (() => {
   const toggle = document.querySelector(".nav-toggle");
   if (!toggle) return;
@@ -26,7 +29,7 @@ document.documentElement.classList.remove("no-js");
   window.addEventListener("resize", () => { if (window.innerWidth > 960) close(); });
 })();
 
-/* Header shadow on scroll */
+/* ---------- Header shadow on scroll ---------- */
 (() => {
   const header = document.querySelector(".site-header");
   if (!header) return;
@@ -35,7 +38,7 @@ document.documentElement.classList.remove("no-js");
   window.addEventListener("scroll", onScroll, { passive: true });
 })();
 
-/* Reveal on scroll */
+/* ---------- Reveal on scroll ---------- */
 (() => {
   const items = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("is-visible")); return; }
@@ -43,94 +46,213 @@ document.documentElement.classList.remove("no-js");
     entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
     });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
   items.forEach(el => io.observe(el));
 })();
 
-/* Current year */
+/* ---------- Current year ---------- */
 document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
 
-/* Product catalogue filter */
+/* ---------- Product catalogue filter (products page) ---------- */
 (() => {
   const chips = document.querySelectorAll(".chip[data-filter]");
   const blocks = document.querySelectorAll(".product-block[data-group]");
   if (!chips.length) return;
-  const apply = group => {
-    chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.filter === group)));
-    blocks.forEach(b => { b.hidden = group !== "all" && b.dataset.group !== group; });
-  };
   chips.forEach(chip => chip.addEventListener("click", () => {
-    apply(chip.dataset.filter);
+    const group = chip.dataset.filter;
+    chips.forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+    blocks.forEach(b => { b.hidden = group !== "all" && b.dataset.group !== group; });
     const top = document.querySelector("#catalogue");
     if (top && window.scrollY > top.offsetTop) top.scrollIntoView({ behavior: "smooth" });
   }));
 })();
 
-/* Enquiry form */
+/* ---------- Price list: category tabs + search (home page) ---------- */
+(() => {
+  const table = document.querySelector(".price-table");
+  if (!table) return;
+  const tabs = document.querySelectorAll("[data-ptab]");
+  const search = document.querySelector("#price-search");
+  const empty = document.querySelector(".price-empty");
+  let cat = "all";
+
+  const apply = () => {
+    const q = (search?.value || "").trim().toLowerCase();
+    let shown = 0;
+    const visibleCats = new Set();
+    table.querySelectorAll("tbody tr[data-name]").forEach(row => {
+      const ok = (cat === "all" || row.dataset.pcat === cat) && (!q || row.dataset.name.includes(q));
+      row.hidden = !ok;
+      if (ok) { shown++; visibleCats.add(row.dataset.pcat); }
+    });
+    table.querySelectorAll("tbody tr.price-cat").forEach(row => { row.hidden = !visibleCats.has(row.dataset.pcat); });
+    if (empty) empty.hidden = shown > 0;
+  };
+
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    cat = tab.dataset.ptab;
+    tabs.forEach(t => t.setAttribute("aria-pressed", String(t === tab)));
+    apply();
+  }));
+  search?.addEventListener("input", apply);
+})();
+
+/* ---------- Enquiry modal ---------- */
+const modal = document.querySelector("#enquiry-modal");
+
+function openEnquiry(product) {
+  if (!modal || typeof modal.showModal !== "function") return false;
+  const form = modal.querySelector("form");
+  const status = form.querySelector(".form-status");
+  status.className = "form-status";
+  status.textContent = "";
+  form.hidden = false;
+  modal.querySelector(".modal__done")?.remove();
+  const interest = form.querySelector("[name=interest]");
+  if (interest) interest.value = product || "";
+  modal.showModal();
+  document.body.classList.add("modal-open");
+  setTimeout(() => form.querySelector("[name=name]")?.focus(), 50);
+  return true;
+}
+
+(() => {
+  if (!modal) return;
+  document.addEventListener("click", e => {
+    const trigger = e.target.closest("[data-enquire]");
+    if (!trigger) return;
+    // On the contact page, general "contact" buttons scroll to the page's own form.
+    const pageForm = document.querySelector("#enquiry-form");
+    if (pageForm && trigger.dataset.enquire === "") {
+      e.preventDefault();
+      pageForm.scrollIntoView({ behavior: "smooth", block: "center" });
+      pageForm.querySelector("[name=name]")?.focus({ preventScroll: true });
+      return;
+    }
+    if (openEnquiry(trigger.dataset.enquire)) e.preventDefault();
+  });
+  modal.addEventListener("close", () => document.body.classList.remove("modal-open"));
+  modal.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => modal.close()));
+  modal.addEventListener("click", e => { if (e.target === modal) modal.close(); }); // backdrop
+})();
+
+/* ---------- Contact page: prefill from ?interest= ---------- */
 (() => {
   const form = document.querySelector("#enquiry-form");
   if (!form) return;
-
-  // Pre-select an interest from ?interest=... (links from product pages)
-  const params = new URLSearchParams(window.location.search);
-  const interest = params.get("interest");
-  const select = form.querySelector("#interest");
-  if (interest && select) {
-    const match = [...select.options].find(o => o.value === interest);
-    if (match) select.value = interest;
-  }
-
-  const status = form.querySelector(".form-status");
-
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const services = data.getAll("service");
-    const interestLabel = select ? select.options[select.selectedIndex].text : data.get("interest");
-    const lines = [
-      "New enquiry — Adhvik Fine Foods LLP",
-      "",
-      `Name: ${data.get("name")}`,
-      `Company: ${data.get("company") || "-"}`,
-      `Country: ${data.get("country")}`,
-      `Email: ${data.get("email")}`,
-      `Phone / WhatsApp: ${data.get("phone") || "-"}`,
-      `Interested in: ${interestLabel}`,
-      `Services: ${services.length ? services.join(", ") : "-"}`,
-      "",
-      "Message:",
-      data.get("message") || "-"
-    ];
-    const body = lines.join("\n");
-    const subject = `Enquiry: ${interestLabel} — ${data.get("company") || data.get("name")}`;
-
-    if (CONTACT.email) {
-      window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.innerHTML = "<strong>Your email app should now open with the enquiry ready to send.</strong> If it doesn't, please email us at <a href=\"mailto:" + CONTACT.email + "\">" + CONTACT.email + "</a>.";
-      status.classList.add("is-visible");
-      return;
-    }
-    if (CONTACT.whatsapp) {
-      window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(body)}`, "_blank", "noopener");
-      status.innerHTML = "<strong>WhatsApp should open with your enquiry ready to send.</strong>";
-      status.classList.add("is-visible");
-      return;
-    }
-    status.innerHTML = "";
-    const strong = document.createElement("strong");
-    strong.textContent = "Thank you! Here is your enquiry. Copy it and share it with our team:";
-    const pre = document.createElement("pre");
-    pre.textContent = body;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn btn--navy btn--sm";
-    btn.textContent = "Copy enquiry";
-    btn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(body); btn.textContent = "Copied ✓"; }
-      catch { btn.textContent = "Select the text above to copy"; }
-    });
-    status.append(strong, pre, btn);
-    status.classList.add("is-visible");
-  });
+  const interest = new URLSearchParams(window.location.search).get("interest");
+  if (interest) form.querySelector("[name=interest]").value = interest;
 })();
+
+/* ---------- Enquiry submit (modal + contact page) ---------- */
+function enquiryText(data) {
+  return [
+    "New enquiry — Adhvik Fine Foods LLP",
+    "",
+    `Name: ${data.name}`,
+    `Company: ${data.company || "-"}`,
+    `Email: ${data.email}`,
+    `Phone / WhatsApp: ${data.phone}`,
+    `Country / city: ${data.country}`,
+    `Product / category: ${data.interest || "-"}`,
+    `Quantity: ${data.quantity || "-"}`,
+    "",
+    "Message:",
+    data.message || "-"
+  ].join("\n");
+}
+
+function showFallback(status, body) {
+  status.innerHTML = "";
+  status.className = "form-status is-visible";
+  const strong = document.createElement("strong");
+  strong.textContent = "Almost done — please send us your enquiry:";
+  status.append(strong);
+  const actions = document.createElement("div");
+  actions.className = "fallback-actions";
+  if (CONTACT.email) {
+    const a = document.createElement("a");
+    a.className = "btn btn--navy btn--sm";
+    a.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Enquiry — Adhvik Fine Foods")}&body=${encodeURIComponent(body)}`;
+    a.textContent = `Email ${CONTACT.email}`;
+    actions.append(a);
+  }
+  if (CONTACT.whatsapp) {
+    const a = document.createElement("a");
+    a.className = "btn btn--navy btn--sm";
+    a.href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(body)}`;
+    a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "Send on WhatsApp";
+    actions.append(a);
+  }
+  const pre = document.createElement("pre");
+  pre.textContent = body;
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "btn btn--ghost btn--sm";
+  copy.textContent = "Copy enquiry";
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(body); copy.textContent = "Copied ✓"; }
+    catch { copy.textContent = "Select the text above to copy"; }
+  });
+  actions.append(copy);
+  status.append(pre, actions);
+}
+
+function showSuccess(form, data) {
+  const first = data.name.split(" ")[0];
+  if (form.closest(".modal")) {
+    form.hidden = true;
+    const done = document.createElement("div");
+    done.className = "modal__done";
+    done.innerHTML = `<div class="modal__done-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3></h3><p>Your enquiry has been sent. Our team will get back to you shortly.</p><button type="button" class="btn btn--navy">Close</button>`;
+    done.querySelector("h3").textContent = `Thank you, ${first}!`;
+    done.querySelector("button").addEventListener("click", () => form.closest("dialog").close());
+    form.after(done);
+  } else {
+    const status = form.querySelector(".form-status");
+    status.className = "form-status form-status--ok is-visible";
+    status.textContent = `Thank you, ${first}! Your enquiry has been sent — our team will get back to you shortly.`;
+  }
+  form.reset();
+}
+
+document.querySelectorAll(".enquiry-form").forEach(form => {
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const status = form.querySelector(".form-status");
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      form.querySelector(":invalid")?.focus();
+      return;
+    }
+    const fd = new FormData(form);
+    if (fd.get("website")) return; // spam trap
+    const data = Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v).trim()]));
+    data.source = form.dataset.source || "Website";
+    data.page = window.location.pathname.split("/").pop() || "index.html";
+    const body = enquiryText(data);
+
+    if (!CONTACT.sheetEndpoint) { showFallback(status, body); return; }
+
+    const btn = form.querySelector("[type=submit]");
+    const label = btn.querySelector(".btn-label");
+    btn.disabled = true;
+    label.textContent = "Sending…";
+    try {
+      // Apps Script web apps don't send CORS headers, so the response is opaque (no-cors).
+      await fetch(CONTACT.sheetEndpoint, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams(data).toString()
+      });
+      showSuccess(form, data);
+    } catch (err) {
+      showFallback(status, body);
+    } finally {
+      btn.disabled = false;
+      label.textContent = "Send enquiry";
+    }
+  });
+});
