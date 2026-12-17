@@ -8,7 +8,7 @@
    email / whatsapp: shown to visitors as a fallback if sending fails.
    ------------------------------------------------------------------ */
 const CONTACT = {
-  sheetEndpoint: "", // e.g. "https://script.google.com/macros/s/XXXXXXXX/exec"
+  sheetEndpoint: "https://script.google.com/macros/s/AKfycbxY__-P4v4qwjctI3SC5FOTn31OQJ5gjf5gaVaL6ZoORmLelzNHP5dx-o5loaKc4MMqSw/exec",
   email: "",         // e.g. "sales@yourdomain.com"
   whatsapp: ""       // digits only, with country code, e.g. "919876543210"
 };
