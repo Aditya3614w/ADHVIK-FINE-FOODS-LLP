@@ -278,7 +278,7 @@ def head(title, desc, page):
   <link rel="preconnect" href="https://cdn.shopify.com">
   <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=202612261100">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612261200">
   <style id="theme"></style>
 </head>
 <body>
@@ -394,7 +394,7 @@ def footer():
   </div>
 </footer>
 {modal_html()}
-<script src="assets/js/main.js?v=202612261100" defer></script>
+<script src="assets/js/main.js?v=202612261200" defer></script>
 </body>
 </html>
 """

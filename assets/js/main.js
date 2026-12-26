@@ -73,38 +73,97 @@ document.querySelectorAll(".car").forEach(car => {
   [...track.children].forEach((s, i) => { if (isOff(s)) { s.remove(); allDots[i]?.remove(); } });
   const slides = [...track.children], dots = [...car.querySelectorAll(".car-dot")];
   if (slides.length < 2) { car.classList.add("is-single"); return; }
-  let now = 0, hold = false, onScreen = false, timer;
+  const n = slides.length, wrap = d => ((d + n / 2) % n + n) % n - n / 2;
+  let pos = 0, target = 0, frame = 0, timer, hold = false, onScreen = false;
 
-  const at = () => slides.reduce((best, s, i) => Math.abs(s.offsetLeft - slides[0].offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - slides[0].offsetLeft - track.scrollLeft) ? i : best, 0);
-  const sync = () => {
-    now = at();
-    dots.forEach((d, i) => { d.setAttribute("aria-label", `Go to slide ${i + 1} of ${slides.length}`); if (i === now) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+  // Endless loop: each slide is placed at its nearest position to the one on view, so the first follows the last.
+  const draw = () => {
+    const w = track.clientWidth;
+    slides.forEach((s, i) => { s.style.transform = `translate3d(${Math.round((wrap(i - pos) - i) * w * 100) / 100}px,0,0)`; });
+  };
+  const mark = () => {
+    const now = ((Math.round(target) % n) + n) % n;
+    dots.forEach((d, i) => { if (i === now) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
     slides.forEach((s, i) => { s.inert = i !== now; });
   };
-  const go = i => {
-    const n = (i + slides.length) % slides.length;
-    track.scrollTo({ left: slides[n].offsetLeft - slides[0].offsetLeft, behavior: reduced ? "auto" : "smooth" });
+  const glide = (to, ms = 700) => {
+    cancelAnimationFrame(frame);
+    target = to; mark();
+    const from = pos, done = () => { pos = target = wrap(target); draw(); };
+    if (reduced || document.hidden) { done(); return; }
+    let start;
+    const step = t => {
+      start ??= t;
+      const k = Math.min(1, (t - start) / ms);
+      pos = from + (to - from) * (1 - (1 - k) ** 4); // quick start, soft landing
+      draw();
+      if (k < 1) frame = requestAnimationFrame(step); else done();
+    };
+    frame = requestAnimationFrame(step);
   };
   const play = on => {
     clearInterval(timer);
-    if (on) timer = setInterval(() => { if (!hold && onScreen && !document.hidden && !document.body.classList.contains("modal-open")) go(now + 1); }, 6000);
+    if (on) timer = setInterval(() => { if (!hold && onScreen && !document.hidden && !document.body.classList.contains("modal-open")) glide(target + 1, 900); }, 6000);
     pause.classList.toggle("is-paused", !on);
     pause.setAttribute("aria-label", on ? "Pause slide show" : "Play slide show");
   };
 
-  car.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => { play(false); go(now + Number(b.dataset.step)); }));
-  dots.forEach((d, i) => d.addEventListener("click", () => { play(false); go(i); }));
+  car.classList.add("is-live");
+  car.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => { play(false); glide(target + Number(b.dataset.step)); }));
+  dots.forEach((d, i) => {
+    d.setAttribute("aria-label", `Go to slide ${i + 1} of ${n}`);
+    d.addEventListener("click", () => { play(false); glide(target + wrap(i - target)); });
+  });
   pause.addEventListener("click", () => play(pause.classList.contains("is-paused")));
-  track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
-  track.addEventListener("touchstart", () => play(false), { passive: true });
+
+  // Swipe: the slide follows the finger, then settles on the nearest one.
+  let drag = null, swiped = false;
+  track.addEventListener("pointerdown", e => { swiped = false; if (e.pointerType !== "mouse" && e.isPrimary) drag = { x: e.clientX, y: e.clientY, from: pos, t: e.timeStamp, on: false }; });
+  track.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.on) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+      drag.on = true; drag.from = pos; drag.x = e.clientX; cancelAnimationFrame(frame); play(false); track.setPointerCapture(e.pointerId);
+      return;
+    }
+    pos = drag.from - dx / track.clientWidth; draw();
+  });
+  const drop = e => {
+    if (drag?.on) {
+      swiped = true;
+      const moved = pos - drag.from, speed = Math.abs(moved) * track.clientWidth / Math.max(1, e.timeStamp - drag.t);
+      const base = Math.round(drag.from);
+      glide(Math.abs(moved) > 0.25 || (speed > 0.35 && Math.abs(moved) > 0.04) ? base + Math.sign(moved) : base, 450);
+    }
+    drag = null;
+  };
+  track.addEventListener("pointerup", drop);
+  track.addEventListener("pointercancel", drop);
+  track.addEventListener("click", e => { if (swiped) { e.preventDefault(); e.stopPropagation(); swiped = false; } }, true);
+
+  // Sideways trackpad swipe: one slide per swipe.
+  let wheelIdle, wheelUsed = false, wheelSum = 0;
+  track.addEventListener("wheel", e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    clearTimeout(wheelIdle); wheelIdle = setTimeout(() => { wheelUsed = false; wheelSum = 0; }, 160);
+    wheelSum += e.deltaX;
+    if (!wheelUsed && Math.abs(wheelSum) > 30) { wheelUsed = true; play(false); glide(target + Math.sign(wheelSum)); }
+  }, { passive: false });
+
   car.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hold = true; });
   car.addEventListener("pointerleave", () => { hold = false; });
   car.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) hold = true; });
   car.addEventListener("focusout", () => { hold = false; });
-  window.addEventListener("resize", () => { track.scrollTo({ left: slides[now].offsetLeft - slides[0].offsetLeft, behavior: "auto" }); });
-  if ("IntersectionObserver" in window) new IntersectionObserver(e => { onScreen = e[0].isIntersecting; }, { threshold: 0.4 }).observe(track);
-  sync();
-  play(!reduced);
+  track.addEventListener("scroll", () => { track.scrollLeft = 0; });
+  window.addEventListener("resize", draw);
+  if ("IntersectionObserver" in window) new IntersectionObserver(e => {
+    onScreen = e[0].isIntersecting;
+    if (onScreen) slides.forEach(s => s.querySelectorAll("img").forEach(i => { i.loading = "eager"; i.decode?.().catch(() => {}); })); // ready before they slide in
+  }, { threshold: 0.4 }).observe(track);
+  track.scrollLeft = 0;
+  draw(); mark(); play(!reduced);
 });
 
 /* ---------- Product catalogue filter (products page) ---------- */

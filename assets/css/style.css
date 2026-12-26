@@ -148,6 +148,8 @@ h1 em, h2 em { font-style: normal; color: var(--saffron-deep); }
 .car { position: relative; }
 .car-track { display: flex; gap: 1px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .car-track::-webkit-scrollbar { display: none; }
+.car.is-live .car-track { gap: 0; overflow: hidden; scroll-snap-type: none; touch-action: pan-y pinch-zoom; }
+.car.is-live .car-track > li { will-change: transform; backface-visibility: hidden; }
 .car-track > li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 .car-arrow { position: absolute; z-index: 3; top: 50%; width: 54px; height: 54px; margin-top: -27px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--navy); box-shadow: 0 8px 24px -8px rgba(20, 28, 56, .4); cursor: pointer; transition: background-color .2s, color .2s; }
 .car-arrow:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
