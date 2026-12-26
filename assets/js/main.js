@@ -15,6 +15,16 @@ const CONTACT = {
 
 document.documentElement.classList.remove("no-js");
 
+/* ---------- Text and blocks edited separately for desktop and phone ---------- */
+const onPhone = window.matchMedia("(max-width: 767.98px)").matches;
+const isOff = el => getComputedStyle(el).display === "none";
+const ownText = el => ((el && (el.querySelector(onPhone ? ".only-p" : ".only-d") || el))?.textContent || "").trim();
+document.querySelectorAll('a[href^="mailto:"] .only-p, a[href^="tel:"] .only-p').forEach(s => {
+  if (!onPhone) return;
+  const a = s.closest("a"), v = s.textContent.trim();
+  a.href = a.protocol === "tel:" ? "tel:" + v.replace(/[^\d+]/g, "") : "mailto:" + v;
+});
+
 /* ---------- Mobile navigation ---------- */
 (() => {
   const toggle = document.querySelector(".nav-toggle");
@@ -58,7 +68,7 @@ document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Da
   const track = document.querySelector(".slides");
   const nav = document.querySelector(".slides-nav");
   if (!track || !nav) return;
-  track.querySelectorAll(".is-off").forEach(s => s.remove());
+  [...track.children].filter(isOff).forEach(s => s.remove());
   const count = track.children.length;
   if (!count) return;
   const pause = nav.querySelector('[data-slide="pause"]');
@@ -111,10 +121,10 @@ document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Da
   let cat = "all";
 
   // Names and prices can be edited in the admin panel, so read them from the page.
-  const rows = [...table.querySelectorAll("tbody tr[data-name]:not(.is-off)")];
+  const rows = [...table.querySelectorAll("tbody tr[data-name]")].filter(row => !isOff(row));
   rows.forEach(row => {
-    row.dataset.name = row.querySelector(".c-name").textContent.trim().toLowerCase();
-    const num = sel => parseFloat((row.querySelector(sel)?.textContent || "").replace(/[^\d.]/g, ""));
+    row.dataset.name = ownText(row.querySelector(".c-name")).toLowerCase();
+    const num = sel => parseFloat(ownText(row.querySelector(sel)).replace(/[^\d.]/g, ""));
     const price = num(".c-price"), mrp = num(".c-mrp s"), off = row.querySelector(".off");
     if (off) off.textContent = mrp > price ? `${Math.round((1 - price / mrp) * 100)}% off` : "";
   });
@@ -177,7 +187,7 @@ function openEnquiry(product, category, trigger) {
     }
     // Use the product name shown on the page, in case it was edited in the admin panel.
     const shown = trigger.closest("tr")?.querySelector(".c-name") || trigger.closest(".product-list li")?.querySelector("span");
-    if (shown) trigger.dataset.enquire = (trigger.closest("#honey") ? "Honey " : "") + shown.textContent.trim().replace("— ", "");
+    if (shown) trigger.dataset.enquire = (trigger.closest("#honey") ? "Honey " : "") + ownText(shown).replace("— ", "");
     if (openEnquiry(trigger.dataset.enquire, trigger.dataset.category, trigger.dataset.trigger)) e.preventDefault();
   });
   modal.addEventListener("close", () => document.body.classList.remove("modal-open"));

@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.shopify.com https://raw.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self' https://maps.google.com https://www.google.com; base-uri 'self'; form-action 'none'">
   <title>Admin — Adhvik Fine Foods</title>
   <link rel="icon" type="image/png" href="../assets/img/favicon.png">
-  <link rel="stylesheet" href="admin.css?v=1">
+  <link rel="stylesheet" href="admin.css?v=2">
 </head>
 <body>
 <main id="login" class="login">
@@ -20,17 +20,6 @@
     <label class="check"><input id="remember" type="checkbox"> Stay signed in on this computer</label>
     <button class="primary" type="submit">Sign in</button>
     <p id="login-msg" class="msg" role="alert"></p>
-    <details>
-      <summary>How to get an access key</summary>
-      <ol>
-        <li>Sign in to GitHub as the owner of the website.</li>
-        <li><a href="https://github.com/settings/personal-access-tokens/new?name=Website+admin&amp;description=Adhvik+website+admin+panel&amp;target_name=Aditya3614w&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">Open the access key page</a>.</li>
-        <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>ADHVIK-FINE-FOODS-LLP</b>.</li>
-        <li>Under <b>Permissions</b>, check that <b>Contents</b> is set to <b>Read and write</b>.</li>
-        <li>Press <b>Generate token</b>, copy the key and paste it above.</li>
-      </ol>
-      <p>Treat the key like a password. Anyone who has it can change the website.</p>
-    </details>
   </form>
 </main>
 
@@ -40,7 +29,7 @@
       <option value="index">Home</option><option value="about">About Us</option><option value="products">Products</option>
       <option value="offerings">Offerings</option><option value="contact">Contact Us</option><option value="404">Page not found</option>
     </select>
-    <div class="seg" role="group" aria-label="Preview size"><button type="button" data-size="desktop" aria-pressed="true">Desktop</button><button type="button" data-size="phone" aria-pressed="false">Phone</button></div>
+<div class="seg" role="group" aria-label="Version to edit"><button type="button" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" data-device="phone" aria-pressed="false">Phone</button></div>
     <span id="status" class="status" role="status"></span>
     <a class="quiet" href="../" target="_blank" rel="noopener">View live site</a>
     <button id="logout" class="quiet" type="button">Sign out</button>
@@ -48,17 +37,15 @@
     <button id="publish" class="primary" type="button" disabled>Publish</button>
   </header>
   <div class="work">
-    <aside class="panel">
-      <section id="sel"></section>
-      <section>
-        <h2>Website colours</h2>
-        <p class="hint">These change every page.</p>
-        <div id="theme"></div>
-      </section>
-    </aside>
+    <nav class="side" aria-label="Page sections">
+      <h2 id="side-title">Sections</h2>
+      <ul id="sections"></ul>
+      <button id="open-theme" class="item" type="button">Website colours</button>
+    </nav>
     <div class="stage"><iframe id="view" title="Website preview" sandbox="allow-same-origin allow-scripts"></iframe></div>
+    <aside class="panel" id="panel" aria-label="Settings"></aside>
   </div>
 </div>
-<script src="admin.js?v=1"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>

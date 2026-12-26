@@ -475,8 +475,13 @@ body.modal-open { overflow: hidden; }
 .not-found__code { font: 800 clamp(6rem, 16vw, 10rem)/1 var(--serif); letter-spacing: -0.06em; color: var(--heading); }
 .not-found__code span { font-style: normal; color: var(--saffron-deep); }
 
-/* Hidden from the admin panel */
-.is-off { display: none !important; }
+/* Content edited separately for desktop and phone in the admin panel */
+picture { display: contents; }
+.only-p { display: none; }
+@media (max-width: 767.98px) {
+  .only-p { display: inline; }
+  .only-d { display: none; }
+}
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }

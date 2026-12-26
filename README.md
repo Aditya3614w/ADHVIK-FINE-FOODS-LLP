@@ -24,7 +24,7 @@ Everything below sits in the "editable content" block at the top of `tools/build
 The "Download catalogue" buttons open `assets/adhvik-fine-foods-catalogue.pdf`. To use your own, replace that file and keep the same name. To rebuild it from the product list, run `python3 tools/build_catalogue.py` (needs Google Chrome and Pillow).
 
 ## Admin panel
-Open `/admin/` on the live site to change colours, text and photos with a live preview. Sign in with a GitHub fine-grained access key for this repository (Contents: read and write). Never put the key in a file here.
+Open `/admin/` on the live site to change colours, text and photos with a live preview. Desktop and phone (screens under 768 px wide) are edited separately. Sign in with a GitHub fine-grained access key for this repository (Contents: read and write). Never put the key in a file here.
 
 Publishing updates the pages and records each change in `content/edits.json`. `tools/build_site.py` re-applies those changes, so pull the latest version before rebuilding. If the original wording is changed in `build_site.py`, the matching saved edit no longer applies.
 
