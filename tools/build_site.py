@@ -278,7 +278,7 @@ def head(title, desc, page):
   <link rel="preconnect" href="https://cdn.shopify.com">
   <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=202612261200">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612261300">
   <style id="theme"></style>
 </head>
 <body>
@@ -394,7 +394,7 @@ def footer():
   </div>
 </footer>
 {modal_html()}
-<script src="assets/js/main.js?v=202612261200" defer></script>
+<script src="assets/js/main.js?v=202612261300" defer></script>
 </body>
 </html>
 """
@@ -875,15 +875,21 @@ def page_404():
 # The old address keeps working: links and bookmarks to services.html land on the new page.
 REDIRECT = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Offerings — Adhvik Fine Foods LLP</title>
-<link rel="canonical" href="offerings.html"><script>location.replace("offerings.html" + location.hash)</script>
-<noscript><meta http-equiv="refresh" content="0; url=offerings.html"></noscript></head>
-<body><a href="offerings.html">Go to Offerings</a></body></html>
+<link rel="canonical" href="offerings"><script>location.replace("offerings" + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url=offerings"></noscript></head>
+<body><a href="offerings">Go to Offerings</a></body></html>
 """
+
+def clean_links(page):
+    """about.html -> about and index.html -> ./ (GitHub Pages finds the .html file by itself)."""
+    page = re.sub(r'href="index\.html([#?"])', r'href="./\1', page)
+    return re.sub(r'href="([a-z]+)\.html([#?"])', r'href="\1\2', page)
+
 
 if __name__ == "__main__":
     EDITS = editable.load(OUT / "content/edits.json")  # changes made in the admin panel
     for name, fn in [("index.html", page_home), ("about.html", page_about), ("products.html", page_products), ("offerings.html", page_offerings), ("contact.html", page_contact), ("404.html", page_404)]:
-        (OUT / name).write_text(editable.process(fn(), name.removesuffix(".html"), EDITS), encoding="utf-8")
+        (OUT / name).write_text(clean_links(editable.process(fn(), name.removesuffix(".html"), EDITS)), encoding="utf-8")
         print("wrote", name)
     print("total products:", TOTAL)
     (OUT / "services.html").write_text(REDIRECT, encoding="utf-8")

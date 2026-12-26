@@ -15,6 +15,17 @@ const CONTACT = {
 
 document.documentElement.classList.remove("no-js");
 
+/* ---------- Addresses without .html ---------- */
+if (location.protocol === "file:") {
+  // Opened from a folder on a computer: files need their full name there.
+  document.querySelectorAll("a[href]").forEach(a => {
+    const m = a.getAttribute("href").match(/^(\.\/|[a-z]+)([#?].*)?$/);
+    if (m) a.setAttribute("href", (m[1] === "./" ? "index" : m[1]) + ".html" + (m[2] || ""));
+  });
+} else if (/\.html$/.test(location.pathname)) {
+  history.replaceState(history.state, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
+}
+
 /* ---------- Text and blocks edited separately for desktop and phone ---------- */
 const onPhone = window.matchMedia("(max-width: 767.98px)").matches;
 const isOff = el => getComputedStyle(el).display === "none";
@@ -367,7 +378,7 @@ document.querySelectorAll(".enquiry-form").forEach(form => {
     const data = Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v).trim()]));
     // If the visitor typed a product themselves, keep the trigger but note it.
     if (!data.trigger) data.trigger = form.dataset.source || "Website";
-    data.page = window.location.pathname.split("/").pop() || "index.html";
+    data.page = window.location.pathname.split("/").pop().replace(".html", "") || "home";
     const body = enquiryText(data);
 
     if (!CONTACT.sheetEndpoint) { showFallback(status, body); return; }
