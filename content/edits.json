@@ -1,1 +1,18 @@
-{"v":2,"theme":{},"text":{},"images":{},"blocks":{},"phone":{"theme":{},"text":{},"images":{},"blocks":{}}}
+{
+ "theme": {},
+ "text": {},
+ "images": {},
+ "blocks": {
+  "index-1": {
+   "bg": "#eab61a"
+  }
+ },
+ "v": 2,
+ "phone": {
+  "theme": {},
+  "text": {},
+  "images": {},
+  "blocks": {}
+ },
+ "updated": "2026-12-26T09:52:09.079Z"
+}
