@@ -138,17 +138,16 @@ h1 em, h2 em { font-style: normal; color: var(--saffron-deep); }
 .hero__trust img:hover { filter: none; opacity: 1; }
 
 /* ---------- Home banner ---------- */
-.banner { position: relative; isolation: isolate; display: grid; place-items: center; min-height: min(76vh, 700px); padding: clamp(4rem, 9vw, 7rem) 0; overflow: hidden; text-align: center; }
-.banner__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 52% 75% at center, rgba(252,251,247,.94) 45%, rgba(252,251,247,.15) 100%); }
-.banner__copy { display: flex; flex-direction: column; align-items: center; }
-.banner h1 { max-width: 15ch; margin-bottom: 1.4rem; text-wrap: balance; }
-.banner .eyebrow { color: #9a5400; }
-.banner h1 em { color: #b45f00; }
-.banner .hero__lead { max-width: 600px; color: var(--ink); }
-.banner .hero__ctas { justify-content: center; gap: 1rem; }
+.banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); min-height: min(80vh, 720px); background: #f5ecd0; }
+.banner__copy { align-self: center; padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 4rem) clamp(3rem, 6vw, 5rem) max(1.25rem, calc((100vw - var(--container)) / 2)); }
+.banner h1 { font-size: clamp(2.5rem, 4.6vw, 4.1rem); margin-bottom: 1.4rem; }
+.banner .eyebrow, .banner h1 em { color: #9a5400; }
+.banner .hero__lead { color: var(--ink); }
+.banner .hero__ctas { gap: 1rem; }
 .banner .btn--line { background: var(--white); }
 .banner .btn--line:hover { background: var(--navy); }
+.banner__photo { position: relative; min-height: 340px; }
+.banner__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
 
 /* ---------- Products banner ---------- */
 .products-banner { display: grid; grid-template-columns: 1fr 1fr; background: var(--navy); }
@@ -170,10 +169,9 @@ h1 em, h2 em { font-style: normal; color: var(--saffron-deep); }
 .slides-nav svg { width: 20px; height: 20px; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-lg); }
 .slides::-webkit-scrollbar { display: none; }
-.slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: 1.7fr 1fr; background: var(--white); }
-.slide__img { aspect-ratio: 16 / 10; background: var(--white); overflow: hidden; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: 1fr 1fr; background: var(--white); }
+.slide__img { aspect-ratio: 1; background: var(--white); overflow: hidden; }
 .slide__img img { width: 100%; height: 100%; object-fit: cover; }
-.slide__img img.is-tall { object-fit: contain; }
 .slide__text { align-self: center; padding: clamp(1.4rem, 4vw, 3.2rem); }
 .slide__text h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
 .slide__text p { color: var(--muted); }
@@ -198,7 +196,7 @@ h1 em, h2 em { font-style: normal; color: var(--saffron-deep); }
 
 /* ---------- About ---------- */
 .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2.5rem, 7vw, 6.5rem); align-items: center; }
-.about__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); }
+.about__media img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-lg); }
 .split p { color: var(--muted); }
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 2.6rem; border-top: 1px solid var(--line); }
 .stat { padding: 1.5rem 1.5rem 1.4rem 0; border-bottom: 1px solid var(--line); }
@@ -337,7 +335,8 @@ h1 em, h2 em { font-style: normal; color: var(--saffron-deep); }
 
 .product-block { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); padding: clamp(3rem, 6vw, 4.5rem) 0; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 60px); }
 .product-block[hidden] { display: none; }
-.product-block__img { position: sticky; top: calc(var(--header-h) + 80px); align-self: start; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--bg-alt); }
+.product-block__img { position: sticky; top: calc(var(--header-h) + 80px); align-self: start; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 3 / 2; background: var(--bg-alt); }
+.product-block__img--square { aspect-ratio: 1; }
 .product-block__img img { width: 100%; height: 100%; object-fit: cover; }
 .product-block__head h2 { font-size: clamp(1.8rem, 2.8vw, 2.4rem); margin-bottom: .6rem; }
 .product-block__kicker { display: block; margin-bottom: .7rem; font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--saffron-deep); }
@@ -489,8 +488,11 @@ body.modal-open { overflow: hidden; }
   .price-table thead th, .price-table td { padding-inline: .6rem; }
 }
 @media (max-width: 960px) {
-  .about-pair, .products-banner { grid-template-columns: 1fr; }
-  .products-banner__copy { padding-inline: 1.25rem; }
+  .about-pair, .banner, .products-banner { grid-template-columns: 1fr; }
+  .banner { min-height: 0; }
+  .banner__photo { min-height: 0; aspect-ratio: 3 / 2; }
+  .banner__photo img { object-position: center; }
+  .banner__copy, .products-banner__copy { padding-inline: 1.25rem; }
   .products-banner__photos { min-height: 0; height: 46vw; }
   .why-grid { grid-template-columns: repeat(2, 1fr); }
   :root { --header-h: 68px; }
@@ -508,7 +510,7 @@ body.modal-open { overflow: hidden; }
   .cat-grid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
   .product-block { grid-template-columns: 1fr; }
-  .product-block__img { position: static; aspect-ratio: 16 / 10; }
+  .product-block__img { position: static; }
 }
 /* Price list as cards on tablet & phone */
 @media (max-width: 860px) {
@@ -551,7 +553,6 @@ body.modal-open { overflow: hidden; }
   .why-grid, .slide { grid-template-columns: 1fr; }
   .slide { align-content: start; }
   .slide__text { align-self: start; }
-  .banner::before { background: rgba(252,251,247,.86); }
   .hero__ctas .btn, .product-block__foot .btn { flex: 1 1 100%; }
   .price-search { width: 100%; }
   .fab { padding: .9rem; }

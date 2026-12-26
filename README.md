@@ -18,7 +18,7 @@ Everything below sits in the "editable content" block at the top of `tools/build
 
 - `TAGLINE`, `MISSION`, `SPECIALISATION`: using first-draft wording for now
 - `VISION`, `FOUNDERS`: empty, so the page says "coming soon"
-- `HOME_BANNER` and the photos in `SLIDES`: put new photos in `assets/img` and change the file names
+- `HOME_BANNER` and the photos in `SLIDES`: product photos load from the naturin.in image library (the `NATURIN` list). If a photo is deleted there, it disappears here too. To use your own, put it in `assets/img` and use its file name instead
 
 ## Catalogue PDF
 The "Download catalogue" buttons open `assets/adhvik-fine-foods-catalogue.pdf`. To use your own, replace that file and keep the same name. To rebuild it from the product list, run `python3 tools/build_catalogue.py` (needs Google Chrome and Pillow).

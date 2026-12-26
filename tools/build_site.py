@@ -19,26 +19,46 @@ CATALOGUE = "assets/adhvik-fine-foods-catalogue.pdf"
 # ---------------------------------------------------------------- editable content
 # Leave a value as "" (or an empty list) and the page shows "coming soon" in its place.
 TAGLINE = 'The taste of India, <em>bottled for the world.</em>'
-HOME_BANNER = "hero-produce.webp"      # file in assets/img, landscape, ideally 1920 px wide or more
+HOME_BANNER = "bottles"      # a name from NATURIN below, or a file name in assets/img
 MISSION = "To deliver the delectable range of Indian food products to the world."
 VISION = ""
 SPECIALISATION = "Indian sauces, chutneys, pickles, cooking pastes, honey and syrups — supplied as a ready range, under your own private-label brand, or built to your recipe."
 FOUNDERS = [
     # dict(name="Full name", role="Founder", photo="founder-name.webp", bio="Two or three sentences."),
 ]
-# Upright (portrait) photos are shown whole instead of being cropped.
-TALL_PHOTOS = {"specialised-sauces.webp"}
-# Home page slide show: (photo in assets/img, title, line of text, category id on the Products page)
+# Product photos served from the naturin.in image library: name -> (path, original width, original height)
+NATURIN_BASE = "https://cdn.shopify.com/s/files/1/0608/6092/4080/"
+NATURIN = {
+    "bottles": ("files/A7404824_5f695194-a9eb-4462-ba1f-832430805f7d.jpg", 4608, 3072),
+    "table": ("products/1663938541400.jpg", 2000, 1501),
+    "box": ("products/A7407456.jpg", 2000, 2664),
+    "schezwan": ("products/19.png", 1080, 1080),
+    "honey-chilli": ("products/KhattiMeethi_1080x1080px_c2aba918-fb9a-4de4-86f0-42a564bbeb7f.png", 1080, 1080),
+    "chilli-garlic": ("products/KhattiMeethi_1080x1080px.png", 1080, 1080),
+    "pizza-pasta": ("products/KhattiMeethi_1080x1080px_a8ee545e-353e-455d-aca4-fc7f2c285344.png", 1080, 1080),
+    "ketchup": ("products/2_e0ef0e08-1959-4e26-a810-be2841d688f9.png", 1080, 1080),
+    "chutneys": ("products/25.png", 1080, 1080),
+}
+# Home page slide show: (photo, title, line of text, category id on the Products page)
+# The photo is a name from NATURIN above, or a file name in assets/img (square, 1000 px or more looks best).
 SLIDES = [
-    ("specialised-sauces.webp", "Specialised Sauces", "From smoky barbecue to fiery peri peri.", "specialised-sauces"),
-    ("indian-chutneys.webp", "Authentic Indian Chutneys", "The perfect partner for samosas, chaat and snacks.", "indian-chutneys"),
-    ("hot-sauces-dips.webp", "Hot Sauces &amp; Dips", "Pizzeria-style bases and jalapeño heat.", "hot-sauces-dips"),
-    ("pickles.webp", "Pickles", "Traditional Indian achaar, from portion cups to family-size jars.", "pickles"),
-    ("mango-chutney.webp", "Mango Based Chutney", "Sweet, tangy and hot mango preserves.", "mango-chutney"),
-    ("cooking-paste.webp", "Cooking Pastes", "Ready-to-cook bases that save prep time.", "cooking-paste"),
-    ("honey.webp", "Honey", "Portion packs for hotels, airlines and cafés, plus 1 kg jars.", "honey"),
-    ("fruit-syrups.webp", "Fruit Syrups", "Vibrant syrups for mocktails, shakes and desserts.", "fruit-syrups"),
+    ("schezwan", "Schezwan Sauce", "Signature Indo-Chinese heat for stir-fries and dips.", "specialised-sauces"),
+    ("chutneys", "Khatti Meethi &amp; Dhania Pudina Chutney", "The perfect partner for samosas, chaat and snacks.", "indian-chutneys"),
+    ("ketchup", "Tomato Ketchup", "From single-serve sachets to 5 kg catering packs.", "chinese-sauces"),
+    ("pizza-pasta", "Pizza Pasta Sauce", "A pizzeria-style base for quick-service kitchens.", "hot-sauces-dips"),
+    ("honey-chilli", "Honey Chilli Sauce", "Ready for retail shelves and restaurant kitchens.", "specialised-sauces"),
+    ("chilli-garlic", "Chilli Garlic Sauce", "Built for quick-service kitchens and food-service volumes.", "hot-sauces-dips"),
 ]
+
+
+def photo(key, alt="", sizes="100vw", attrs='loading="lazy"'):
+    """<img> for a NATURIN photo (each screen gets the size it needs, never enlarged) or a file in assets/img."""
+    if key not in NATURIN:
+        return f'<img src="assets/img/{key}" alt="{alt}" {attrs}>'
+    path, w, h = NATURIN[key]
+    widths = [x for x in (480, 800, 1080, 1600, 2400) if x <= w]
+    srcset = ", ".join(f"{NATURIN_BASE}{path}?width={x} {x}w" for x in widths)
+    return f'<img src="{NATURIN_BASE}{path}?width={min(w, 1080)}" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {attrs}>'
 
 # ---------------------------------------------------------------- icons
 I = {
@@ -63,19 +83,19 @@ I = {
 
 # ---------------------------------------------------------------- catalogue (from "Adhvik Fine Foods Catalog.pdf")
 CATS = [
-    dict(id="specialised-sauces", group="sauces", name="Specialised Sauces", img="specialised-sauces",
+    dict(id="specialised-sauces", group="sauces", name="Specialised Sauces", img="specialised-sauces", photo="schezwan",
          desc="Signature global and Indo-Chinese sauces — from smoky barbecue to fiery peri peri — ready for retail shelves and restaurant kitchens.",
          items=["Schezwan Sauce", "Honey Chilli Sauce", "Salsa Mexicana", "Barbecue Sauce", "Sweet Chilli Sauce", "Peri Peri Garlic Sauce", "8 to 8 Sauce", "English Mustard"],
          sizes=["400 g", "1 kg"]),
-    dict(id="hot-sauces-dips", group="sauces", name="Hot Sauces & Dips", img="hot-sauces-dips",
+    dict(id="hot-sauces-dips", group="sauces", name="Hot Sauces & Dips", img="hot-sauces-dips", photo="pizza-pasta",
          desc="Pizzeria-style bases and jalapeño heat in three styles — built for quick-service kitchens and food-service volumes.",
          items=["Pizza Pasta Sauce", "Pizza Topping", "Chilli Garlic Sauce", "Hot Jalapeño Sauce <small>(Green)</small>", "Hot Jalapeño Sauce <small>(Garlic)</small>", "Hot Jalapeño Sauce <small>(Smoky)</small>", "Hot Paprika Sauce"],
          sizes=["1 kg"]),
-    dict(id="chinese-sauces", group="sauces", name="Chinese Sauces", img="chinese-sauces",
+    dict(id="chinese-sauces", group="sauces", name="Chinese Sauces", img="chinese-sauces", photo="ketchup",
          desc="The everyday Indo-Chinese essentials, from single-serve sachets to 5 kg catering packs.",
          items=["Tomato Ketchup", "Green Chilli Sauce", "Red Chilli Sauce", "Soya Sauce", "Manchurian Sauce", "Hot Garlic Sauce", "Sweet & Sour Sauce"],
          sizes=["10 g", "40 g", "1 kg", "5 kg"]),
-    dict(id="indian-chutneys", group="chutneys", name="Authentic Indian Chutneys", img="indian-chutneys",
+    dict(id="indian-chutneys", group="chutneys", name="Authentic Indian Chutneys", img="indian-chutneys", photo="chutneys",
          desc="Classic street-food chutneys made the traditional way — the perfect partner for samosas, chaat and snacks.",
          items=["Khatti Meethi Chutney <small>(Saunth)</small>", "Date Tamarind Chutney", "Imly Ginger Chutney", "Bhelpuri Chutney", "Dhania Pudina Chutney"],
          sizes=["15 g", "400 g", "1 kg", "5 kg"], jain=True, flag="Jain option"),
@@ -243,12 +263,13 @@ def head(title, desc, page):
   <meta property="og:type" content="website">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(desc)}">
-  <meta property="og:image" content="assets/img/hero-produce.webp">
+  <meta property="og:image" content="{NATURIN_BASE}{NATURIN['bottles'][0]}?width=1200">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/logo-mark.png">
+  <link rel="preconnect" href="https://cdn.shopify.com">
   <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=202612260900">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612260910">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -363,7 +384,7 @@ def footer():
   </div>
 </footer>
 {modal_html()}
-<script src="assets/js/main.js?v=202612260900" defer></script>
+<script src="assets/js/main.js?v=202612260910" defer></script>
 </body>
 </html>
 """
@@ -462,7 +483,7 @@ def why_section():
 
 def slideshow_section():
     slides = "".join(f"""<li class="slide" aria-label="{n} of {len(SLIDES)}">
-        <a class="slide__img" href="products.html#{cid}" tabindex="-1" aria-hidden="true"><img src="assets/img/{img}" alt=""{' class="is-tall"' if img in TALL_PHOTOS else ''}{'' if n == 1 else ' loading="lazy"'}></a>
+        <a class="slide__img" href="products.html#{cid}" tabindex="-1" aria-hidden="true">{photo(img, "", "(max-width: 640px) 100vw, 590px")}</a>
         <div class="slide__text"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="products.html#{cid}">View range {I['arrow']}</a></div>
       </li>""" for n, (img, t, d, cid) in enumerate(SLIDES, 1))
     return f"""
@@ -516,8 +537,7 @@ def map_block():
 def page_home():
     body = f"""
 <section class="banner">
-  <img class="banner__bg" src="assets/img/{HOME_BANNER}" alt="" fetchpriority="high">
-  <div class="container banner__copy">
+  <div class="banner__copy">
     <p class="eyebrow">Exporters &amp; Representatives · New Delhi</p>
     <h1>{TAGLINE}</h1>
     <p class="hero__lead">Sauces, chutneys, pickles, cooking pastes, honey and syrups for importers, retailers and food-service partners worldwide — under your brand or ours.</p>
@@ -526,11 +546,12 @@ def page_home():
       {catalogue_btn()}
     </div>
   </div>
+  <div class="banner__photo">{photo(HOME_BANNER, "Bottles of Honey Chilli Sauce, Tomato Ketchup, Pizza Pasta Sauce, Dhaniya Pudina Chutney and Chilli Garlic Sauce", "(max-width: 960px) 100vw, 90vw", 'fetchpriority="high"')}</div>
 </section>
 
 <section class="section" id="about">
   <div class="container split">
-    <figure class="about__media reveal"><img src="assets/img/pulses.webp" alt="Bowls of colourful Indian lentils and pulses" loading="lazy"></figure>
+    <figure class="about__media reveal">{photo("table", "Sauces, sachets and snacks around a gift box", "(max-width: 960px) 100vw, 860px")}</figure>
     <div class="reveal">
       <span class="eyebrow">About us</span>
       <h2>Delectable Indian food, <em>delivered globally</em></h2>
@@ -571,7 +592,7 @@ def page_about():
 
 <section class="section section--sage" id="specialisation">
   <div class="container split">
-    <figure class="about__media reveal"><img src="assets/img/spice-market.webp" alt="Colourful Indian spices at a market" loading="lazy"></figure>
+    <figure class="about__media reveal">{photo("box", "Box of sauces and sachets with momos and fries", "(max-width: 960px) 100vw, 560px")}</figure>
     <div class="reveal">
       <span class="eyebrow">Our specialisation</span>
       <h2>Indian flavours, made for your market</h2>
@@ -619,7 +640,7 @@ def page_products():
         jain = f'<div class="product-meta"><span class="note-pill">{I["leaf"]}Jain option available — no onion, no garlic</span></div>' if c.get("jain") else ""
         kicker = dict(GROUPS)[c["group"]]
         blocks.append(f"""<article class="product-block reveal" id="{c['id']}" data-group="{c['group']}">
-  <div class="product-block__img"><img src="assets/img/{c['img']}.webp" alt="{c['name']}" loading="lazy"></div>
+  <div class="product-block__img{' product-block__img--square' if c.get('photo') else ''}">{photo(c.get('photo') or c['img'] + '.webp', c['name'], "(max-width: 960px) 100vw, 480px")}</div>
   <div>
     <div class="product-block__head"><div><span class="product-block__kicker">{kicker}</span><h2>{c['name']}</h2></div></div>
     <p class="product-block__desc">{c['desc']}</p>
@@ -644,7 +665,7 @@ def page_products():
     <p>Sauces, dips, chutneys, pickles, cooking pastes, honey and beverage syrups — every range available under your brand, in the pack size your market needs.</p>
     {catalogue_btn("btn btn--light")}
   </div>
-  <div class="products-banner__photos" aria-hidden="true">{''.join(f'<img src="assets/img/{k}.webp" alt="">' for k in ("hot-sauces-dips", "fruit-syrups", "mango-chutney", "cooking-paste", "indian-chutneys", "ice-tea-syrup"))}</div>
+  <div class="products-banner__photos" aria-hidden="true">{''.join(photo(k, "", "(max-width: 960px) 34vw, 320px", "") for k in ("schezwan", "hot-sauces-dips.webp", "chutneys", "fruit-syrups.webp", "ketchup", "cooking-paste.webp"))}</div>
 </section>
 <div class="filter-bar" id="catalogue"><div class="container" role="toolbar" aria-label="Filter categories">{''.join(chips)}</div></div>
 <section class="section" style="padding-top:clamp(2rem,4vw,3rem)">
@@ -660,7 +681,6 @@ def page_products():
 def page_offerings():
     body = f"""
 <section class="page-hero">
-  <div class="page-hero__bg"><img src="assets/img/pulses.webp" alt=""></div>
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Offerings</span></nav>
     <span class="eyebrow">Offerings</span>
@@ -672,7 +692,7 @@ def page_offerings():
 <section class="section">
   <div class="container">
     <div class="feature-row reveal" id="private-label">
-      <div class="feature-row__media"><img src="assets/img/spice-market.webp" alt="Colourful Indian spices at a market" loading="lazy"></div>
+      <div class="feature-row__media">{photo("bottles", "Five bottled sauces and chutneys on a table", "(max-width: 960px) 100vw, 640px")}</div>
       <div>
         <span class="feature-row__num">01 — Private Label</span>
         <h2>We deliver under your brand</h2>
@@ -770,7 +790,6 @@ def page_contact():
     services = "".join(f'<label><input type="checkbox" name="service" value="{s}"> {s}</label>' for s in ["Private label", "Multilingual labels", "Customised recipe", "HORECA packs"])
     body = f"""
 <section class="page-hero">
-  <div class="page-hero__bg"><img src="assets/img/fresh-produce.webp" alt=""></div>
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact Us</span></nav>
     <span class="eyebrow">Contact us</span>
