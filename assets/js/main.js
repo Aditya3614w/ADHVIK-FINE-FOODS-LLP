@@ -58,7 +58,9 @@ document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Da
   const track = document.querySelector(".slides");
   const nav = document.querySelector(".slides-nav");
   if (!track || !nav) return;
+  track.querySelectorAll(".is-off").forEach(s => s.remove());
   const count = track.children.length;
+  if (!count) return;
   const pause = nav.querySelector('[data-slide="pause"]');
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let playing = !reduced, hold = false, onScreen = false;
@@ -108,11 +110,20 @@ document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Da
   const empty = document.querySelector(".price-empty");
   let cat = "all";
 
+  // Names and prices can be edited in the admin panel, so read them from the page.
+  const rows = [...table.querySelectorAll("tbody tr[data-name]:not(.is-off)")];
+  rows.forEach(row => {
+    row.dataset.name = row.querySelector(".c-name").textContent.trim().toLowerCase();
+    const num = sel => parseFloat((row.querySelector(sel)?.textContent || "").replace(/[^\d.]/g, ""));
+    const price = num(".c-price"), mrp = num(".c-mrp s"), off = row.querySelector(".off");
+    if (off) off.textContent = mrp > price ? `${Math.round((1 - price / mrp) * 100)}% off` : "";
+  });
+
   const apply = () => {
     const q = (search?.value || "").trim().toLowerCase();
     let shown = 0;
     const visibleCats = new Set();
-    table.querySelectorAll("tbody tr[data-name]").forEach(row => {
+    rows.forEach(row => {
       const ok = (cat === "all" || row.dataset.pcat === cat) && (!q || row.dataset.name.includes(q));
       row.hidden = !ok;
       if (ok) { shown++; visibleCats.add(row.dataset.pcat); }
@@ -127,6 +138,7 @@ document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Da
     apply();
   }));
   search?.addEventListener("input", apply);
+  apply();
 })();
 
 /* ---------- Enquiry modal ---------- */
@@ -163,6 +175,9 @@ function openEnquiry(product, category, trigger) {
       pageForm.querySelector("[name=name]")?.focus({ preventScroll: true });
       return;
     }
+    // Use the product name shown on the page, in case it was edited in the admin panel.
+    const shown = trigger.closest("tr")?.querySelector(".c-name") || trigger.closest(".product-list li")?.querySelector("span");
+    if (shown) trigger.dataset.enquire = (trigger.closest("#honey") ? "Honey " : "") + shown.textContent.trim().replace("— ", "");
     if (openEnquiry(trigger.dataset.enquire, trigger.dataset.category, trigger.dataset.trigger)) e.preventDefault();
   });
   modal.addEventListener("close", () => document.body.classList.remove("modal-open"));

@@ -4,6 +4,8 @@ from pathlib import Path
 import html
 import re
 
+import editable
+
 OUT = Path(__file__).resolve().parent.parent
 
 ADDRESS_LINES = ["LG-5, Ganpati Bhawan,", "4675/21 Ansari Road,", "Darya Ganj, New Delhi – 110002", "India"]
@@ -269,7 +271,8 @@ def head(title, desc, page):
   <link rel="preconnect" href="https://cdn.shopify.com">
   <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=202612260912">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612260930">
+  <style id="theme"></style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -384,7 +387,7 @@ def footer():
   </div>
 </footer>
 {modal_html()}
-<script src="assets/js/main.js?v=202612260912" defer></script>
+<script src="assets/js/main.js?v=202612260930" defer></script>
 </body>
 </html>
 """
@@ -852,8 +855,9 @@ REDIRECT = """<!DOCTYPE html>
 """
 
 if __name__ == "__main__":
+    EDITS = editable.load(OUT / "content/edits.json")  # changes made in the admin panel
     for name, fn in [("index.html", page_home), ("about.html", page_about), ("products.html", page_products), ("offerings.html", page_offerings), ("contact.html", page_contact), ("404.html", page_404)]:
-        (OUT / name).write_text(fn(), encoding="utf-8")
+        (OUT / name).write_text(editable.process(fn(), name.removesuffix(".html"), EDITS), encoding="utf-8")
         print("wrote", name)
     print("total products:", TOTAL)
     (OUT / "services.html").write_text(REDIRECT, encoding="utf-8")
