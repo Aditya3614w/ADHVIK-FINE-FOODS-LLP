@@ -16,7 +16,7 @@ const THEME = [
 const PAIRS = { heading: "bg", muted: "bg", ink: "bg", "saffron-deep": "bg", "banner-accent": "banner-bg", "footer-text": "navy-deep", "button-text": "button" };
 
 const NAMES = {
-  header: "Top menu", footer: "Footer", "index-1": "Banner", "index-about": "Short introduction", "index-featured": "Product slide show", "index-why-choose-us": "Why choose us",
+  header: "Top menu", footer: "Footer", "index-1": "Banner slide show", "index-about": "Short introduction", "index-featured": "Product slide show", "index-why-choose-us": "Why choose us",
   "index-faq": "FAQ", "index-certifications": "Certificates", "index-contact-info": "Contact and location", "about-1": "Page title", "about-2": "Mission and vision",
   "about-specialisation": "Specialisation", "about-founders": "Founders", "about-certifications": "Manufacturing", "about-6": "Call to action", "products-1": "Banner",
   "products-2": "Product range", "products-availability": "Price list", "products-4": "Call to action", "offerings-1": "Page title", "offerings-2": "Offerings",
@@ -144,7 +144,8 @@ function show(page, keepScroll) {
   for (const k in ed.text) if (ed.text[k].v != null) each(doc, "data-e", k, el => { setText(el, ed.text[k].v); if (el.className === "soon") el.className = "statement"; });
   for (const k in ed.images) each(doc, "data-i", k, el => putImage(el, ed.images[k]));
   doc.querySelector("#theme").textContent = layerCss(ed, true);
-  doc.querySelectorAll("script, dialog, .fab").forEach(n => n.remove());
+  doc.documentElement.classList.remove("no-js");
+  doc.querySelectorAll("script, dialog, .fab, .car-pause").forEach(n => n.remove());
   doc.querySelectorAll("iframe").forEach(n => n.removeAttribute("src"));
   doc.querySelectorAll("img").forEach(i => { i.dataset.src = i.getAttribute("src"); i.setAttribute("src", previewSrc(i.dataset.src)); i.loading = "eager"; });
   const base = doc.createElement("base"); base.href = SITE; doc.head.prepend(base);
@@ -173,10 +174,20 @@ function wire(doc) {
     const t = e.target;
     const chip = t.closest(".nav-toggle"); // open the phone menu so its links can be edited
     e.preventDefault();
+    const car = t.closest(".car-arrow, .car-dot"); // move between slides
+    if (car) {
+      const track = car.closest(".car").querySelector(".car-track"), w = track.children[1].offsetLeft - track.children[0].offsetLeft, n = track.children.length;
+      track.scrollLeft = (car.dataset.go ? Number(car.dataset.go) : (Math.round(track.scrollLeft / w) + Number(car.dataset.step) + n) % n) * w;
+      return;
+    }
     if (chip) { doc.body.classList.toggle("nav-open"); return; }
     const pick = t.closest("[data-e], [data-i]") || t.closest(".slide__img, .btn, .link-arrow")?.querySelector("[data-e], [data-i]") || t.closest("[data-b]");
     if (pick && pick !== current) pickFromPage(pick);
   }, true);
+  doc.querySelectorAll(".car-track").forEach(tr => tr.addEventListener("scroll", () => {
+    const i = Math.round(tr.scrollLeft / (tr.children[1].offsetLeft - tr.children[0].offsetLeft));
+    tr.closest(".car").querySelectorAll(".car-dot").forEach((d, n) => { if (n === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+  }));
   doc.addEventListener("submit", e => e.preventDefault(), true);
   doc.addEventListener("paste", e => {
     e.preventDefault();
@@ -378,11 +389,12 @@ function blockFields(el, name) {
 function fieldsOf(el, into) {
   for (const c of el.children) {
     if (c.dataset?.b) {
-      const title = (c.querySelector(".c-name") || c.querySelector("h2, h3, summary, [data-e]") || c).textContent.trim().replace(/\s+/g, " ").slice(0, 60);
-      const inner = h("div"), d = h("details", { className: "block" }, h("summary", { textContent: title || "Item" }), inner);
+      const title = (c.querySelector(".c-name") || c.querySelector("h1, h2, h3, summary, [data-e]") || c).textContent.trim().replace(/\s+/g, " ").slice(0, 60);
+      const inner = h("div"), d = h("details", { className: "block" }, h("summary", { textContent: (el.matches(".car-track") ? `Slide ${[...el.children].indexOf(c) + 1}: ` : "") + (title || "Item") }), inner);
       d.dataset.block = c.dataset.b;
-      d.fill = () => { if (!inner.childNodes.length) { inner.append(blockFields(c, KIND[c.tagName] || "block")); if (c.dataset.e) inner.append(textField(c)); fieldsOf(c, inner); } };
+      d.fill = () => { if (!inner.childNodes.length) { inner.append(blockFields(c, el.matches(".car-track") ? "slide" : KIND[c.tagName] || "block")); if (c.dataset.e) inner.append(textField(c)); fieldsOf(c, inner); } };
       d.addEventListener("toggle", () => { if (d.open) d.fill(); });
+      d.firstChild.addEventListener("click", () => { if (!d.open) mark(c, true); });
       into.append(d);
     } else if (c.dataset?.e) into.append(textField(c));
     else if (c.dataset?.i) into.append(imageField(c));

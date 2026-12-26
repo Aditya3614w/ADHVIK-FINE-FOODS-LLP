@@ -22,6 +22,13 @@ CATALOGUE = "assets/adhvik-fine-foods-catalogue.pdf"
 # Leave a value as "" (or an empty list) and the page shows "coming soon" in its place.
 TAGLINE = 'The taste of India, <em>bottled for the world.</em>'
 HOME_BANNER = "bottles"      # a name from NATURIN below, or a file name in assets/img
+# Home page banner slides after the first one: (photo, small title, heading, text, button text, button link)
+BANNER_SLIDES = [
+    ("chutneys", "Two bottles of Indian chutney, Khatti Meethi and Dhaniya Pudina", "Private label", "Launch your own brand of <em>Indian sauces &amp; chutneys.</em>",
+     "Pick from our range or share your own recipe. We produce, pack and label it under your brand.", "Start your private label", "offerings.html#private-label"),
+    ("pizza-pasta", "Bottle of Pizza Pasta Sauce", "Food services (HORECA)", "Pack sizes for <em>hotels, restaurants &amp; caterers.</em>",
+     "From single-serve sachets to 5 kg catering packs, ready for busy kitchens.", "See pack sizes", "offerings.html#horeca"),
+]
 MISSION = "To deliver the delectable range of Indian food products to the world."
 VISION = ""
 SPECIALISATION = "Indian sauces, chutneys, pickles, cooking pastes, honey and syrups — supplied as a ready range, under your own private-label brand, or built to your recipe."
@@ -271,7 +278,7 @@ def head(title, desc, page):
   <link rel="preconnect" href="https://cdn.shopify.com">
   <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=202612261000">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612261100">
   <style id="theme"></style>
 </head>
 <body>
@@ -387,7 +394,7 @@ def footer():
   </div>
 </footer>
 {modal_html()}
-<script src="assets/js/main.js?v=202612261000" defer></script>
+<script src="assets/js/main.js?v=202612261100" defer></script>
 </body>
 </html>
 """
@@ -484,8 +491,43 @@ def why_section():
 </section>"""
 
 
+def carousel(label, slides, count, cls=""):
+    """Track of slides with arrows, dots and a pause button. main.js runs it; without JavaScript it can still be swiped."""
+    dots = "".join(f'<button type="button" class="car-dot" data-go="{n}" aria-label="Go to slide {n + 1}"{" aria-current=\"true\"" if n == 0 else ""}></button>' for n in range(count))
+    return f"""<div class="car {cls}" role="group" aria-roledescription="carousel" aria-label="{label}">
+      <ul class="car-track">{slides}</ul>
+      <button type="button" class="car-arrow car-arrow--prev" data-step="-1" aria-label="Previous slide">{I['prev']}</button>
+      <button type="button" class="car-arrow car-arrow--next" data-step="1" aria-label="Next slide">{I['next']}</button>
+      <div class="car-dots">{dots}<button type="button" class="car-pause" aria-label="Pause slide show"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
+    </div>"""
+
+
+def banner_section():
+    def slide(photo_html, copy):
+        return f'<li class="banner__slide"><div class="banner__copy">{copy}</div><div class="banner__photo">{photo_html}</div></li>'
+    size = "(max-width: 960px) 100vw, 90vw"
+    slides = slide(photo(HOME_BANNER, "Bottles of Honey Chilli Sauce, Tomato Ketchup, Pizza Pasta Sauce, Dhaniya Pudina Chutney and Chilli Garlic Sauce", size, 'fetchpriority="high"'), f"""
+    <p class="eyebrow">Exporters &amp; Representatives · New Delhi</p>
+    <h1>{TAGLINE}</h1>
+    <p class="hero__lead">Sauces, chutneys, pickles, cooking pastes, honey and syrups for importers, retailers and food-service partners worldwide — under your brand or ours.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--primary" href="products.html">Explore our products {I['arrow']}</a>
+      {catalogue_btn()}
+    </div>""")
+    for img, alt, small, title, text, btn, href in BANNER_SLIDES:
+        slides += slide(photo(img, alt, "(max-width: 960px) 100vw, 55vw"), f"""
+    <p class="eyebrow">{small}</p>
+    <h2 class="banner__title">{title}</h2>
+    <p class="hero__lead">{text}</p>
+    <div class="hero__ctas"><a class="btn btn--primary" href="{href}">{btn} {I['arrow']}</a></div>""")
+    return f"""
+<section class="banner">
+    {carousel("Highlights", slides, len(BANNER_SLIDES) + 1, "car--banner")}
+</section>"""
+
+
 def slideshow_section():
-    slides = "".join(f"""<li class="slide" aria-label="{n} of {len(SLIDES)}">
+    slides = "".join(f"""<li class="slide">
         <a class="slide__img" href="products.html#{cid}" tabindex="-1" aria-hidden="true">{photo(img, "", "(max-width: 640px) 100vw, 590px")}</a>
         <div class="slide__text"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="products.html#{cid}">View range {I['arrow']}</a></div>
       </li>""" for n, (img, t, d, cid) in enumerate(SLIDES, 1))
@@ -494,13 +536,8 @@ def slideshow_section():
   <div class="container">
     <div class="slides-head reveal">
       <div><span class="eyebrow">Featured products</span><h2>A taste of our range</h2></div>
-      <div class="slides-nav" hidden>
-        <button type="button" data-slide="pause" aria-pressed="false">Pause</button>
-        <button type="button" data-slide="prev" aria-label="Previous product">{I['prev']}</button>
-        <button type="button" data-slide="next" aria-label="Next product">{I['next']}</button>
-      </div>
     </div>
-    <ul class="slides" tabindex="0" aria-label="Featured products">{slides}</ul>
+    {carousel("Featured products", slides, len(SLIDES), "car--products reveal")}
   </div>
 </section>"""
 
@@ -539,18 +576,7 @@ def map_block():
 # ================================================================ HOME
 def page_home():
     body = f"""
-<section class="banner">
-  <div class="banner__copy">
-    <p class="eyebrow">Exporters &amp; Representatives · New Delhi</p>
-    <h1>{TAGLINE}</h1>
-    <p class="hero__lead">Sauces, chutneys, pickles, cooking pastes, honey and syrups for importers, retailers and food-service partners worldwide — under your brand or ours.</p>
-    <div class="hero__ctas">
-      <a class="btn btn--primary" href="products.html">Explore our products {I['arrow']}</a>
-      {catalogue_btn()}
-    </div>
-  </div>
-  <div class="banner__photo">{photo(HOME_BANNER, "Bottles of Honey Chilli Sauce, Tomato Ketchup, Pizza Pasta Sauce, Dhaniya Pudina Chutney and Chilli Garlic Sauce", "(max-width: 960px) 100vw, 90vw", 'fetchpriority="high"')}</div>
-</section>
+{banner_section()}
 
 <section class="section" id="about">
   <div class="container split">

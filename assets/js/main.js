@@ -63,39 +63,49 @@ document.querySelectorAll('a[href^="mailto:"] .only-p, a[href^="tel:"] .only-p')
 /* ---------- Current year ---------- */
 document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
 
-/* ---------- Featured products slide show (home page) ---------- */
-(() => {
-  const track = document.querySelector(".slides");
-  const nav = document.querySelector(".slides-nav");
-  if (!track || !nav) return;
-  [...track.children].filter(isOff).forEach(s => s.remove());
-  const count = track.children.length;
-  if (!count) return;
-  const pause = nav.querySelector('[data-slide="pause"]');
+/* ---------- Carousels (home banner and featured products) ---------- */
+document.querySelectorAll(".car").forEach(car => {
+  const track = car.querySelector(".car-track");
+  const pause = car.querySelector(".car-pause");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let playing = !reduced, hold = false, onScreen = false;
-  const go = step => {
-    const i = Math.round(track.scrollLeft / track.clientWidth);
-    track.scrollTo({ left: ((i + step + count) % count) * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
+  const allDots = [...car.querySelectorAll(".car-dot")];
+  // Slides hidden in the admin panel lose their dot too.
+  [...track.children].forEach((s, i) => { if (isOff(s)) { s.remove(); allDots[i]?.remove(); } });
+  const slides = [...track.children], dots = [...car.querySelectorAll(".car-dot")];
+  if (slides.length < 2) { car.classList.add("is-single"); return; }
+  let now = 0, hold = false, onScreen = false, timer;
+
+  const at = () => slides.reduce((best, s, i) => Math.abs(s.offsetLeft - slides[0].offsetLeft - track.scrollLeft) < Math.abs(slides[best].offsetLeft - slides[0].offsetLeft - track.scrollLeft) ? i : best, 0);
+  const sync = () => {
+    now = at();
+    dots.forEach((d, i) => { d.setAttribute("aria-label", `Go to slide ${i + 1} of ${slides.length}`); if (i === now) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+    slides.forEach((s, i) => { s.inert = i !== now; });
   };
-  const setPlaying = on => {
-    playing = on;
-    pause.textContent = on ? "Pause" : "Play";
+  const go = i => {
+    const n = (i + slides.length) % slides.length;
+    track.scrollTo({ left: slides[n].offsetLeft - slides[0].offsetLeft, behavior: reduced ? "auto" : "smooth" });
   };
-  nav.hidden = false;
-  pause.removeAttribute("aria-pressed");
-  setPlaying(playing);
-  pause.addEventListener("click", () => setPlaying(!playing));
-  nav.querySelector('[data-slide="prev"]').addEventListener("click", () => { setPlaying(false); go(-1); });
-  nav.querySelector('[data-slide="next"]').addEventListener("click", () => { setPlaying(false); go(1); });
-  track.addEventListener("pointerenter", () => { hold = true; });
-  track.addEventListener("pointerleave", () => { hold = false; });
-  track.addEventListener("focusin", () => { hold = true; });
-  track.addEventListener("focusout", () => { hold = false; });
-  track.addEventListener("touchstart", () => setPlaying(false), { passive: true });
+  const play = on => {
+    clearInterval(timer);
+    if (on) timer = setInterval(() => { if (!hold && onScreen && !document.hidden && !document.body.classList.contains("modal-open")) go(now + 1); }, 6000);
+    pause.classList.toggle("is-paused", !on);
+    pause.setAttribute("aria-label", on ? "Pause slide show" : "Play slide show");
+  };
+
+  car.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => { play(false); go(now + Number(b.dataset.step)); }));
+  dots.forEach((d, i) => d.addEventListener("click", () => { play(false); go(i); }));
+  pause.addEventListener("click", () => play(pause.classList.contains("is-paused")));
+  track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+  track.addEventListener("touchstart", () => play(false), { passive: true });
+  car.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") hold = true; });
+  car.addEventListener("pointerleave", () => { hold = false; });
+  car.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) hold = true; });
+  car.addEventListener("focusout", () => { hold = false; });
+  window.addEventListener("resize", () => { track.scrollTo({ left: slides[now].offsetLeft - slides[0].offsetLeft, behavior: "auto" }); });
   if ("IntersectionObserver" in window) new IntersectionObserver(e => { onScreen = e[0].isIntersecting; }, { threshold: 0.4 }).observe(track);
-  setInterval(() => { if (playing && !hold && onScreen && !document.hidden) go(1); }, 5000);
-})();
+  sync();
+  play(!reduced);
+});
 
 /* ---------- Product catalogue filter (products page) ---------- */
 (() => {

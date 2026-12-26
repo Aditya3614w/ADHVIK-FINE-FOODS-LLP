@@ -108,7 +108,7 @@ def is_block(n):
     pc = (n.parent.attrs.get("class") or "").split() if n.parent else []
     return (n.tag in ("section", "header", "footer", "details") or "cta-band" in c or "pl-strip" in c
             or (n.tag == "tr" and "data-name" in n.attrs) or (n.tag == "li" and "product-list" in pc)
-            or any(x in c for x in ("product-block", "slide", "why-card", "cert", "pack", "step", "feature-row")))
+            or any(x in c for x in ("product-block", "slide", "banner__slide", "why-card", "cert", "pack", "step", "feature-row")))
 
 
 def process(src, page, edits):
