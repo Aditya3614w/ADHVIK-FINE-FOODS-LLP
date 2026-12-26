@@ -2,6 +2,9 @@
 
 Static, responsive website (HTML + CSS + a little vanilla JS). No build step and no dependencies. Open `index.html` in a browser, or host the folder anywhere.
 
+## Domain
+The site is served at adhvikfinefoods.com. The `CNAME` file sets this, so keep it. DNS is managed at GoDaddy: four A records on `@` (185.199.108.153 to 185.199.111.153) and `www` as a CNAME to aditya3614w.github.io.
+
 ## Pages
 Addresses on the live site have no `.html` (for example `/about`); GitHub Pages finds the file by itself. The files keep their `.html` names.
 
