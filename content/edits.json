@@ -2,7 +2,11 @@
  "theme": {},
  "text": {},
  "images": {},
- "blocks": {},
+ "blocks": {
+  "index-1": {
+   "bg": "#655c3e"
+  }
+ },
  "v": 2,
  "phone": {
   "theme": {},
@@ -10,5 +14,5 @@
   "images": {},
   "blocks": {}
  },
- "updated": "2026-12-26T09:52:22.433Z"
+ "updated": "2026-12-26T09:52:41.489Z"
 }
