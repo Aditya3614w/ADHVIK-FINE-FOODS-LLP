@@ -702,7 +702,7 @@ def page_offerings():
       </div>
     </div>
     <div class="feature-row reveal" id="labels">
-      <div class="feature-row__media"><img src="assets/img/pickles.webp" alt="Portion cups of mixed vegetable pickle" loading="lazy"></div>
+      <div class="feature-row__media" style="aspect-ratio:1">{photo("chutneys", "Khatti Meethi and Dhaniya Pudina Chutney bottles with English and Hindi labels", "(max-width: 960px) 100vw, 560px")}</div>
       <div>
         <span class="feature-row__num">02 — Product Labels</span>
         <h2>Labels in the language of your market</h2>
