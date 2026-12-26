@@ -9,7 +9,7 @@
    ------------------------------------------------------------------ */
 const CONTACT = {
   sheetEndpoint: "https://script.google.com/macros/s/AKfycbxY__-P4v4qwjctI3SC5FOTn31OQJ5gjf5gaVaL6ZoORmLelzNHP5dx-o5loaKc4MMqSw/exec",
-  email: "",         // e.g. "sales@yourdomain.com"
+  email: "manasvin@naturin.co.in",
   whatsapp: ""       // digits only, with country code, e.g. "919876543210"
 };
 
@@ -52,6 +52,38 @@ document.documentElement.classList.remove("no-js");
 
 /* ---------- Current year ---------- */
 document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
+
+/* ---------- Featured products slide show (home page) ---------- */
+(() => {
+  const track = document.querySelector(".slides");
+  const nav = document.querySelector(".slides-nav");
+  if (!track || !nav) return;
+  const count = track.children.length;
+  const pause = nav.querySelector('[data-slide="pause"]');
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let playing = !reduced, hold = false, onScreen = false;
+  const go = step => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    track.scrollTo({ left: ((i + step + count) % count) * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
+  };
+  const setPlaying = on => {
+    playing = on;
+    pause.textContent = on ? "Pause" : "Play";
+  };
+  nav.hidden = false;
+  pause.removeAttribute("aria-pressed");
+  setPlaying(playing);
+  pause.addEventListener("click", () => setPlaying(!playing));
+  nav.querySelector('[data-slide="prev"]').addEventListener("click", () => { setPlaying(false); go(-1); });
+  nav.querySelector('[data-slide="next"]').addEventListener("click", () => { setPlaying(false); go(1); });
+  track.addEventListener("pointerenter", () => { hold = true; });
+  track.addEventListener("pointerleave", () => { hold = false; });
+  track.addEventListener("focusin", () => { hold = true; });
+  track.addEventListener("focusout", () => { hold = false; });
+  track.addEventListener("touchstart", () => setPlaying(false), { passive: true });
+  if ("IntersectionObserver" in window) new IntersectionObserver(e => { onScreen = e[0].isIntersecting; }, { threshold: 0.4 }).observe(track);
+  setInterval(() => { if (playing && !hold && onScreen && !document.hidden) go(1); }, 5000);
+})();
 
 /* ---------- Product catalogue filter (products page) ---------- */
 (() => {

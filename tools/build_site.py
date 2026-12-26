@@ -11,6 +11,35 @@ ADDRESS_Q = "Ganpati Bhawan, 4675/21 Ansari Road, Darya Ganj, New Delhi 110002"
 MAPS_URL = "https://www.google.com/maps/search/?api=1&query=" + ADDRESS_Q.replace(" ", "+").replace(",", "%2C").replace("/", "%2F")
 MAPS_EMBED = "https://maps.google.com/maps?q=" + ADDRESS_Q.replace(" ", "+").replace(",", "%2C").replace("/", "%2F") + "&z=16&output=embed"
 
+EMAIL = "manasvin@naturin.co.in"
+PHONE = "+91 96259 91897"
+PHONE_TEL = "+919625991897"
+CATALOGUE = "assets/adhvik-fine-foods-catalogue.pdf"
+
+# ---------------------------------------------------------------- editable content
+# Leave a value as "" (or an empty list) and the page shows "coming soon" in its place.
+TAGLINE = 'The taste of India, <em>bottled for the world.</em>'
+HOME_BANNER = "hero-produce.webp"      # file in assets/img, landscape, ideally 1920 px wide or more
+MISSION = "To deliver the delectable range of Indian food products to the world."
+VISION = ""
+SPECIALISATION = "Indian sauces, chutneys, pickles, cooking pastes, honey and syrups — supplied as a ready range, under your own private-label brand, or built to your recipe."
+FOUNDERS = [
+    # dict(name="Full name", role="Founder", photo="founder-name.webp", bio="Two or three sentences."),
+]
+# Upright (portrait) photos are shown whole instead of being cropped.
+TALL_PHOTOS = {"specialised-sauces.webp"}
+# Home page slide show: (photo in assets/img, title, line of text, category id on the Products page)
+SLIDES = [
+    ("specialised-sauces.webp", "Specialised Sauces", "From smoky barbecue to fiery peri peri.", "specialised-sauces"),
+    ("indian-chutneys.webp", "Authentic Indian Chutneys", "The perfect partner for samosas, chaat and snacks.", "indian-chutneys"),
+    ("hot-sauces-dips.webp", "Hot Sauces &amp; Dips", "Pizzeria-style bases and jalapeño heat.", "hot-sauces-dips"),
+    ("pickles.webp", "Pickles", "Traditional Indian achaar, from portion cups to family-size jars.", "pickles"),
+    ("mango-chutney.webp", "Mango Based Chutney", "Sweet, tangy and hot mango preserves.", "mango-chutney"),
+    ("cooking-paste.webp", "Cooking Pastes", "Ready-to-cook bases that save prep time.", "cooking-paste"),
+    ("honey.webp", "Honey", "Portion packs for hotels, airlines and cafés, plus 1 kg jars.", "honey"),
+    ("fruit-syrups.webp", "Fruit Syrups", "Vibrant syrups for mocktails, shakes and desserts.", "fruit-syrups"),
+]
+
 # ---------------------------------------------------------------- icons
 I = {
     "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -23,6 +52,10 @@ I = {
     "leaf": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/></svg>',
     "ship": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l1.8 5h14.4L21 15H3z"/><path d="M6 15V9h12v6M9 9V5h6v4"/></svg>',
     "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
+    "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>',
+    "download": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
+    "prev": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    "next": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
     "clock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></svg>',
     "external": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
     "menu": '<svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -187,7 +220,15 @@ def price_section():
 </section>"""
 
 
-NAV = [("index.html", "Home"), ("products.html", "Products"), ("services.html", "Services"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("about.html", "About Us"), ("products.html", "Products"), ("offerings.html", "Offerings"), ("contact.html", "Contact Us")]
+
+
+def catalogue_btn(cls="btn btn--line"):
+    return f'<a class="{cls}" href="{CATALOGUE}" download>Download catalogue {I["download"]}</a>'
+
+
+def soon(text):
+    return f'<p class="soon">{text} coming soon</p>'
 
 
 def head(title, desc, page):
@@ -207,7 +248,7 @@ def head(title, desc, page):
   <link rel="apple-touch-icon" href="assets/img/logo-mark.png">
   <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=202612180120">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612260900">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -220,7 +261,7 @@ def head(title, desc, page):
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">{I['menu']}</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       {''.join(f'<a href="{h}"{" aria-current=\"page\"" if h == page else ""}>{t}</a>' for h, t in NAV)}
-      <a class="btn btn--line btn--sm" href="services.html#private-label" data-enquire="Private label" data-category="Private label" data-trigger="Header — Private label button">Private label</a>
+      <a class="btn btn--line btn--sm" href="offerings.html#private-label" data-enquire="Private label" data-category="Private label" data-trigger="Header — Private label button">Private label</a>
       <a class="btn btn--primary btn--sm" href="contact.html" data-enquire="" data-trigger="Header — Request a quote">Request a quote</a>
     </nav>
   </div>
@@ -292,11 +333,13 @@ def footer():
         <h4>Company</h4>
         <nav class="footer-links" aria-label="Footer">
           <a href="index.html">Home</a>
-          <a href="index.html#about">About us</a>
-          <a href="services.html">Services</a>
-          <a href="services.html#pack-formats">Pack formats</a>
+          <a href="about.html">About us</a>
+          <a href="products.html">Products</a>
+          <a href="offerings.html">Offerings</a>
+          <a href="index.html#faq">FAQ</a>
           <a href="index.html#certifications">Certifications</a>
-          <a href="contact.html">Contact</a>
+          <a href="contact.html">Contact us</a>
+          <a href="{CATALOGUE}" download>Download catalogue</a>
         </nav>
       </div>
       <div>
@@ -304,9 +347,11 @@ def footer():
         <nav class="footer-links" aria-label="Product categories">{cats}<a href="products.html">View full catalogue</a></nav>
       </div>
       <div>
-        <h4>Visit us</h4>
+        <h4>Contact info</h4>
         <address>
           Adhvik Fine Foods LLP<br>{'<br>'.join(ADDRESS_LINES[:3])}
+          <br><a href="mailto:{EMAIL}">{EMAIL}</a>
+          <br><a href="tel:{PHONE_TEL}">{PHONE}</a>
           <br><a href="{MAPS_URL}" target="_blank" rel="noopener">Open in Google Maps {I['external']}</a>
         </address>
       </div>
@@ -318,7 +363,7 @@ def footer():
   </div>
 </footer>
 {modal_html()}
-<script src="assets/js/main.js?v=202612180120" defer></script>
+<script src="assets/js/main.js?v=202612260900" defer></script>
 </body>
 </html>
 """
@@ -343,13 +388,13 @@ def cta_band():
 </section>"""
 
 
-def certs_section(bg="section--sage"):
+def certs_section(bg="section--sage", eyebrow="Quality you can trust"):
     items = "".join(f'<div class="cert"><img src="assets/img/cert-{k}.png" alt="{n} logo" loading="lazy"><span>{n}</span></div>' for k, n in CERTS)
     return f"""
 <section class="section {bg}" id="certifications">
   <div class="container">
     <div class="section-head section-head--center reveal">
-      <span class="eyebrow">Quality you can trust</span>
+      <span class="eyebrow">{eyebrow}</span>
       <h2>Certified manufacturing facilities</h2>
       <p>Our products are made in manufacturing facilities certified to internationally recognised food-safety and quality standards.</p>
     </div>
@@ -370,49 +415,118 @@ def service_cards():
     return "".join(f'<article class="service-card reveal"><div class="service-card__icon">{I[i]}</div><h3>{t}</h3><p>{d}</p></article>' for i, t, d in SERVICES)
 
 
-# ================================================================ HOME
-def page_home():
-    cat_cards = []
-    for n, c in enumerate(CATS):
-        wide = " cat-card--wide" if n in (0, 1) else ""
-        sizes = " · ".join(c["sizes"]) if c["sizes"] else "Sizes on request"
-        flag = f'<span class="cat-card__flag">{c["flag"]}</span>' if c.get("flag") else ""
-        count = f'{len(c["items"])} products' if c["id"] != "honey" else "3 pack formats"
-        cat_cards.append(f"""<a class="cat-card{wide} reveal" href="products.html#{c['id']}">
-  {flag}<div class="cat-card__img"><img src="assets/img/{c['img']}.webp" alt="{c['name']}" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>{count}</span><span>{sizes}</span></div>
-    <h3>{c['name']}</h3>
-    <p>{c['desc']}</p>
-    <span class="link-arrow">Explore range {I['arrow']}</span>
+# ================================================================ SHARED SECTIONS
+def faq_section():
+    return f"""
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow">Good to know</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Can you supply products under our own brand?</summary><p>Yes. Private label is at the heart of what we do — we deliver products under your brand, across any range in our catalogue.</p></details>
+      <details><summary>Which languages can you print labels in?</summary><p>Labels are available in English, French and Arabic. Based on volumes, we also undertake to print labels in other languages.</p></details>
+      <details><summary>Can you make a product to our own recipe?</summary><p>Yes. We undertake customised products as per the buyer's recipes, within specified timelines.</p></details>
+      <details><summary>Do you have Jain (no onion, no garlic) options?</summary><p>Yes — a Jain option is available for our authentic Indian chutney range.</p></details>
+      <details><summary>Are your manufacturing facilities certified?</summary><p>Yes. Our manufacturing facilities are certified, including BRC Global Standards, FSSC 22000, ISO 22000, ISO 9001, FSSAI and APEDA. See the <a class="link-arrow" style="display:inline" href="#certifications">certifications</a>.</p></details>
+    </div>
   </div>
-</a>""")
-    # 11 cards: 2 wide (6+6) + 9 regular (4 each) = 3 rows -> fits 12-col grid
-    trust = "".join(f'<img src="assets/img/cert-{k}.png" alt="{n}" loading="lazy">' for k, n in CERTS)
+</section>"""
 
-    body = f"""
-<section class="hero">
-  <div class="container hero__grid">
-    <div class="hero__copy">
-      <p class="eyebrow">Exporters &amp; Representatives · New Delhi</p>
-      <h1>The taste of India, <em>bottled for the world.</em></h1>
-      <p class="hero__lead">Sauces, chutneys, pickles, cooking pastes, honey and syrups for importers, retailers and food-service partners worldwide — under your brand or ours.</p>
-      <div class="hero__ctas">
-        <a class="btn btn--primary" href="#availability">View price list</a>
-        <a class="link-arrow" href="products.html">Explore the catalogue {I['arrow']}</a>
+
+WHY = [
+    ("leaf", "Certified manufacturing", "Made in facilities certified to internationally recognised food-safety and quality standards."),
+    ("tag", "Your brand on every pack", "Your label, your identity, our proven recipes and production."),
+    ("flask", "Your recipe, or ours", "Pick from our range or send your own recipe, made within specified timelines."),
+    ("lang", "Labels in your language", "Labels in English, French &amp; Arabic, with other languages based on volumes."),
+    ("chef", "Sized for every channel", "From 8 g portion packs to 5 kg catering packs."),
+    ("ship", "One partner, end to end", "From recipe and samples to labelling, packing and dispatch."),
+]
+
+
+def why_section():
+    cards = "".join(f'<article class="why-card"><div class="service-card__icon">{I[i]}</div><h3>{t}</h3><p>{d}</p></article>' for i, t, d in WHY)
+    return f"""
+<section class="section" id="why-choose-us">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why choose us</span>
+      <h2>One partner from recipe to retail shelf</h2>
+      <p>Flexible export services built around your brand, your market and your volumes.</p>
+    </div>
+    <div class="why-grid reveal">{cards}</div>
+  </div>
+</section>"""
+
+
+def slideshow_section():
+    slides = "".join(f"""<li class="slide" aria-label="{n} of {len(SLIDES)}">
+        <a class="slide__img" href="products.html#{cid}" tabindex="-1" aria-hidden="true"><img src="assets/img/{img}" alt=""{' class="is-tall"' if img in TALL_PHOTOS else ''}{'' if n == 1 else ' loading="lazy"'}></a>
+        <div class="slide__text"><h3>{t}</h3><p>{d}</p><a class="link-arrow" href="products.html#{cid}">View range {I['arrow']}</a></div>
+      </li>""" for n, (img, t, d, cid) in enumerate(SLIDES, 1))
+    return f"""
+<section class="section section--sage" id="featured">
+  <div class="container">
+    <div class="slides-head reveal">
+      <div><span class="eyebrow">Featured products</span><h2>A taste of our range</h2></div>
+      <div class="slides-nav" hidden>
+        <button type="button" data-slide="pause" aria-pressed="false">Pause</button>
+        <button type="button" data-slide="prev" aria-label="Previous product">{I['prev']}</button>
+        <button type="button" data-slide="next" aria-label="Next product">{I['next']}</button>
       </div>
     </div>
-    <figure class="hero__media">
-      <img src="assets/img/spice-market.webp" alt="Colourful Indian spices" fetchpriority="high">
-      <figcaption>{len(CATS)} categories · {TOTAL}+ products · 8 g to 5 kg packs</figcaption>
-    </figure>
+    <ul class="slides" tabindex="0" aria-label="Featured products">{slides}</ul>
   </div>
-  <div class="container hero__trust">
-    <span>Made in certified facilities</span>
-    <div>{trust}</div>
+</section>"""
+
+
+def contact_section():
+    return f"""
+<section class="section" id="contact-info">
+  <div class="container contact-grid contact-grid--home">
+    <div class="info-card reveal">
+      <span class="eyebrow">Contact info</span>
+      <h2>Talk to our export team</h2>
+      {info_list()}
+      <a class="btn btn--primary" href="contact.html" data-enquire="" data-trigger="Home — Contact info">Send an enquiry {I['arrow']}</a>
+    </div>
+    <div class="reveal" id="location">
+      <span class="eyebrow">Location</span>
+      {map_block()}
+    </div>
+  </div>
+</section>"""
+
+
+def info_list():
+    return f"""<ul class="info-list">
+        <li><span class="info-list__icon">{I['mail']}</span><div><strong>Email</strong><span><a href="mailto:{EMAIL}">{EMAIL}</a></span></div></li>
+        <li><span class="info-list__icon">{I['phone']}</span><div><strong>Phone</strong><span><a href="tel:{PHONE_TEL}">{PHONE}</a></span></div></li>
+        <li><span class="info-list__icon">{I['pin']}</span><div><strong>Office</strong><address>{'<br>'.join(ADDRESS_LINES)}</address></div></li>
+      </ul>"""
+
+
+def map_block():
+    return f"""<div class="map-frame"><iframe title="Map showing Adhvik Fine Foods LLP, Darya Ganj, New Delhi" src="{MAPS_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <p style="margin:1.1rem 0 0"><a class="btn btn--light btn--sm" href="{MAPS_URL}" target="_blank" rel="noopener">Get directions {I['external']}</a></p>"""
+
+
+# ================================================================ HOME
+def page_home():
+    body = f"""
+<section class="banner">
+  <img class="banner__bg" src="assets/img/{HOME_BANNER}" alt="" fetchpriority="high">
+  <div class="container banner__copy">
+    <p class="eyebrow">Exporters &amp; Representatives · New Delhi</p>
+    <h1>{TAGLINE}</h1>
+    <p class="hero__lead">Sauces, chutneys, pickles, cooking pastes, honey and syrups for importers, retailers and food-service partners worldwide — under your brand or ours.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--primary" href="products.html">Explore our products {I['arrow']}</a>
+      {catalogue_btn()}
+    </div>
   </div>
 </section>
-{price_section()}
 
 <section class="section" id="about">
   <div class="container split">
@@ -422,6 +536,46 @@ def page_home():
       <h2>Delectable Indian food, <em>delivered globally</em></h2>
       <p>At Adhvik Fine Foods LLP, we aim to deliver the delectable range of Indian food products to the world. From our base in New Delhi we work as exporters and representatives — connecting certified Indian manufacturing with importers, distributors, retailers and food-service businesses abroad.</p>
       <p>Whether you need a ready range under our label, your own private-label brand, or a product built to your recipe, we handle it end to end — including labels in the language of your market.</p>
+      <p style="margin-top:1.8rem"><a class="link-arrow" href="about.html">More about us {I['arrow']}</a></p>
+    </div>
+  </div>
+</section>
+{slideshow_section()}
+{why_section()}
+{faq_section()}
+{certs_section()}
+{contact_section()}
+"""
+    return head("Adhvik Fine Foods LLP — Indian Sauces, Chutneys & Syrups Exporter", "Adhvik Fine Foods LLP, New Delhi — exporters and representatives of Indian sauces, chutneys, pickles, cooking pastes, honey and syrups. Private label, multilingual labels and HORECA packs.", "index.html") + body + footer()
+
+
+# ================================================================ ABOUT
+def page_about():
+    founders = "".join(f"""<article class="founder"><img src="assets/img/{f['photo']}" alt="{f['name']}" loading="lazy"><h3>{f['name']}</h3><p class="founder__role">{f['role']}</p><p>{f['bio']}</p></article>""" for f in FOUNDERS)
+    body = f"""
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>About Us</span></nav>
+    <span class="eyebrow">About us</span>
+    <h1>Delectable Indian food, delivered globally</h1>
+    <p>Exporters and representatives of Indian food products, based in New Delhi.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-pair">
+    <div class="reveal" id="mission"><span class="eyebrow">Our mission</span>{f'<p class="statement">{MISSION}</p>' if MISSION else soon("Mission statement")}</div>
+    <div class="reveal" id="vision"><span class="eyebrow">Our vision</span>{f'<p class="statement">{VISION}</p>' if VISION else soon("Vision statement")}</div>
+  </div>
+</section>
+
+<section class="section section--sage" id="specialisation">
+  <div class="container split">
+    <figure class="about__media reveal"><img src="assets/img/spice-market.webp" alt="Colourful Indian spices at a market" loading="lazy"></figure>
+    <div class="reveal">
+      <span class="eyebrow">Our specialisation</span>
+      <h2>Indian flavours, made for your market</h2>
+      {f'<p>{SPECIALISATION}</p>' if SPECIALISATION else soon("Our specialisation")}
       <div class="stats">
         <div class="stat"><div class="stat__num">{len(CATS)}</div><p class="stat__label">Product categories</p></div>
         <div class="stat"><div class="stat__num">{TOTAL}<sup>+</sup></div><p class="stat__label">Sauces, chutneys, pastes &amp; syrups</p></div>
@@ -432,86 +586,17 @@ def page_home():
   </div>
 </section>
 
-<section class="section section--sage" id="what-we-do">
+<section class="section" id="founders">
   <div class="container">
-    <div class="section-head reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;max-width:none">
-      <div style="max-width:640px">
-        <span class="eyebrow">Work we do</span>
-        <h2>One partner from recipe to retail shelf</h2>
-        <p>Flexible export services built around your brand, your market and your volumes.</p>
-      </div>
-      <a class="btn btn--navy" href="services.html">All services {I['arrow']}</a>
-    </div>
-    <div class="cards-4">{service_cards()}</div>
+    <div class="section-head reveal"><span class="eyebrow">About the founders</span><h2>The people behind Adhvik</h2></div>
+    {f'<div class="founders">{founders}</div>' if founders else soon("Founder profiles")}
   </div>
 </section>
-
-<section class="section" id="private-label">
-  <div class="container pl-band">
-    <figure class="pl-band__media reveal"><img src="assets/img/pickles.webp" alt="Branded portion cups of mixed vegetable pickle" loading="lazy"></figure>
-    <div class="reveal">
-      <span class="eyebrow">Private label</span>
-      <h2>Launch your own brand of <em>Indian sauces &amp; chutneys.</em></h2>
-      <p>Pick from our {len(CATS)}-category range or share your own recipe. We produce, pack and label it under your brand — ready for your shelves or kitchens.</p>
-      <ul class="pl-points">
-        <li>Your brand on every pack</li>
-        <li>Labels in English, French &amp; Arabic</li>
-        <li>Your recipe, or ours</li>
-        <li>8 g sachets to 5 kg packs</li>
-      </ul>
-      <div class="pl-actions">
-        <a class="btn btn--primary" href="contact.html?interest=Private+label" data-enquire="Private label" data-category="Private label" data-trigger="Home — Private label banner">Start your private label {I['arrow']}</a>
-        <a class="link-arrow" href="services.html#private-label">How it works {I['arrow']}</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="range">
-  <div class="container">
-    <div class="section-head section-head--center reveal">
-      <span class="eyebrow">Our range</span>
-      <h2>Eleven categories. One trusted source.</h2>
-      <p>Explore the full Adhvik Fine Foods catalogue — every range is available for private label.</p>
-    </div>
-    <div class="cat-grid">{''.join(cat_cards)}</div>
-  </div>
-</section>
-
-<section class="section section--navy" id="pack-formats">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Pack formats</span>
-      <h2>Sized for every channel</h2>
-      <p>From portion-controlled sachets for airlines and cafés to bulk packs for commercial kitchens.</p>
-    </div>
-    <div class="packs">
-      <div class="pack reveal"><div class="pack__size">8–15<small>g</small></div><h3>Sachets, tubs &amp; pots</h3><p>Single-serve 10 g &amp; 15 g sachets, 8 g honey tubs and 15 g portion pots for food service.</p></div>
-      <div class="pack reveal"><div class="pack__size">400<small>g</small></div><h3>Retail bottles</h3><p>Multi-layer retail bottles ready for supermarket and grocery shelves.</p></div>
-      <div class="pack reveal"><div class="pack__size">1<small>kg</small></div><h3>Pouches, bottles &amp; jars</h3><p>1 kg pouches, PET, HDPE &amp; glass bottles, and glass honey jars for HORECA.</p></div>
-      <div class="pack reveal"><div class="pack__size">5<small>kg</small></div><h3>Catering packs</h3><p>Bulk packs of selected chutneys and Chinese sauces for high-volume kitchens.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="process">
-  <div class="container">
-    <div class="section-head section-head--center reveal">
-      <span class="eyebrow">How it works</span>
-      <h2>From enquiry to export</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><div class="step__num"></div><h3>Share your brief</h3><p>Tell us the products, market, pack sizes and label language you need.</p></div>
-      <div class="step reveal"><div class="step__num"></div><h3>Recipe &amp; samples</h3><p>Choose from our range or send your own recipe — we prepare samples for approval.</p></div>
-      <div class="step reveal"><div class="step__num"></div><h3>Label &amp; pack</h3><p>Your brand, your language and the right format for retail or food service.</p></div>
-      <div class="step reveal"><div class="step__num"></div><h3>Produce &amp; ship</h3><p>Manufactured in certified facilities and dispatched within agreed timelines.</p></div>
-    </div>
-  </div>
-</section>
-{certs_section()}
+<div id="manufacturing"></div>
+{certs_section(eyebrow="Manufacturing")}
 {cta_band()}
 """
-    return head("Adhvik Fine Foods LLP — Indian Sauces, Chutneys & Syrups Exporter", "Adhvik Fine Foods LLP, New Delhi — exporters and representatives of Indian sauces, chutneys, pickles, cooking pastes, honey and syrups. Private label, multilingual labels and HORECA packs.", "index.html") + body + footer()
+    return head("About Us — Adhvik Fine Foods LLP", "Adhvik Fine Foods LLP, New Delhi — our mission, vision, specialisation, founders and certified manufacturing.", "about.html") + body + footer()
 
 
 # ================================================================ PRODUCTS
@@ -543,7 +628,7 @@ def page_products():
     {jain}
     <div class="product-block__foot">
       <a class="btn btn--primary btn--sm" href="contact.html?interest={c['name'].replace(' ','+').replace('&','%26')}" data-enquire="{c['name']}" data-category="{c['name']}" data-trigger="Products page — Enquire about range">Enquire about {c['name']} {I['arrow']}</a>
-      <a class="btn btn--ghost btn--sm" href="services.html#private-label">Private label this range</a>
+      <a class="btn btn--ghost btn--sm" href="offerings.html#private-label">Private label this range</a>
     </div>
   </div>
 </article>""")
@@ -552,32 +637,33 @@ def page_products():
   <a class="btn btn--primary" href="contact.html?interest=Private+label" data-enquire="Private label" data-category="Private label" data-trigger="Products page — Private label banner">Start your private label {I['arrow']}</a>
 </aside>"""
     body = f"""
-<section class="page-hero">
-  <div class="page-hero__bg"><img src="assets/img/hero-produce.webp" alt=""></div>
-  <div class="container">
+<section class="products-banner">
+  <div class="products-banner__copy">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Products</span></nav>
-    <span class="eyebrow">Product catalogue</span>
     <h1>{TOTAL}+ Indian products across {len(CATS)} categories</h1>
     <p>Sauces, dips, chutneys, pickles, cooking pastes, honey and beverage syrups — every range available under your brand, in the pack size your market needs.</p>
+    {catalogue_btn("btn btn--light")}
   </div>
+  <div class="products-banner__photos" aria-hidden="true">{''.join(f'<img src="assets/img/{k}.webp" alt="">' for k in ("hot-sauces-dips", "fruit-syrups", "mango-chutney", "cooking-paste", "indian-chutneys", "ice-tea-syrup"))}</div>
 </section>
 <div class="filter-bar" id="catalogue"><div class="container" role="toolbar" aria-label="Filter categories">{''.join(chips)}</div></div>
 <section class="section" style="padding-top:clamp(2rem,4vw,3rem)">
   <div class="container">{''.join(blocks[:3])}{pl_strip}{''.join(blocks[3:])}</div>
 </section>
+{price_section()}
 {cta_band()}
 """
     return head("Products — Adhvik Fine Foods LLP", "Full catalogue of Adhvik Fine Foods LLP: specialised sauces, hot sauces & dips, Chinese sauces, Indian chutneys, mango chutney, pickles, cooking pastes, honey, fruit, ice tea and coffee syrups.", "products.html") + body + footer()
 
 
-# ================================================================ SERVICES
-def page_services():
+# ================================================================ OFFERINGS
+def page_offerings():
     body = f"""
 <section class="page-hero">
   <div class="page-hero__bg"><img src="assets/img/pulses.webp" alt=""></div>
   <div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Services</span></nav>
-    <span class="eyebrow">Work we do</span>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Offerings</span></nav>
+    <span class="eyebrow">Offerings</span>
     <h1>Export services shaped around your brand</h1>
     <p>Private label, multilingual labelling, customised recipes and food-service packs — all from one partner.</p>
   </div>
@@ -592,7 +678,7 @@ def page_services():
         <h2>We deliver under your brand</h2>
         <p>Build your own sauce, chutney or syrup line without building a factory. Choose from our catalogue and we'll produce and pack it under your brand identity.</p>
         <ul class="ticks"><li>Any range from our {len(CATS)}-category catalogue</li><li>Retail and food-service pack formats</li><li>Produced in certified manufacturing facilities</li></ul>
-        <p style="margin-top:1.8rem"><a class="btn btn--primary" href="contact.html?interest=Private+label" data-enquire="Private label" data-category="Private label" data-trigger="Services page — Private label section">Start your private label {I['arrow']}</a></p>
+        <p style="margin-top:1.8rem"><a class="btn btn--primary" href="contact.html?interest=Private+label" data-enquire="Private label" data-category="Private label" data-trigger="Offerings page — Private label section">Start your private label {I['arrow']}</a></p>
       </div>
     </div>
     <div class="feature-row reveal" id="labels">
@@ -643,24 +729,39 @@ def page_services():
   </div>
 </section>
 
-<section class="section" id="faq">
+<section class="section section--navy" id="pack-range">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pack formats</span>
+      <h2>Sized for every channel</h2>
+      <p>From portion-controlled sachets for airlines and cafés to bulk packs for commercial kitchens.</p>
+    </div>
+    <div class="packs">
+      <div class="pack reveal"><div class="pack__size">8–15<small>g</small></div><h3>Sachets, tubs &amp; pots</h3><p>Single-serve 10 g &amp; 15 g sachets, 8 g honey tubs and 15 g portion pots for food service.</p></div>
+      <div class="pack reveal"><div class="pack__size">400<small>g</small></div><h3>Retail bottles</h3><p>Multi-layer retail bottles ready for supermarket and grocery shelves.</p></div>
+      <div class="pack reveal"><div class="pack__size">1<small>kg</small></div><h3>Pouches, bottles &amp; jars</h3><p>1 kg pouches, PET, HDPE &amp; glass bottles, and glass honey jars for HORECA.</p></div>
+      <div class="pack reveal"><div class="pack__size">5<small>kg</small></div><h3>Catering packs</h3><p>Bulk packs of selected chutneys and Chinese sauces for high-volume kitchens.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
   <div class="container">
     <div class="section-head section-head--center reveal">
-      <span class="eyebrow">Good to know</span>
-      <h2>Frequently asked questions</h2>
+      <span class="eyebrow">How it works</span>
+      <h2>From enquiry to export</h2>
     </div>
-    <div class="faq reveal">
-      <details><summary>Can you supply products under our own brand?</summary><p>Yes. Private label is at the heart of what we do — we deliver products under your brand, across any range in our catalogue.</p></details>
-      <details><summary>Which languages can you print labels in?</summary><p>Labels are available in English, French and Arabic. Based on volumes, we also undertake to print labels in other languages.</p></details>
-      <details><summary>Can you make a product to our own recipe?</summary><p>Yes. We undertake customised products as per the buyer's recipes, within specified timelines.</p></details>
-      <details><summary>Do you have Jain (no onion, no garlic) options?</summary><p>Yes — a Jain option is available for our authentic Indian chutney range.</p></details>
-      <details><summary>Are your manufacturing facilities certified?</summary><p>Yes. Our manufacturing facilities are certified, including BRC Global Standards, FSSC 22000, ISO 22000, ISO 9001, FSSAI and APEDA. See the <a class="link-arrow" style="display:inline" href="index.html#certifications">certifications</a>.</p></details>
+    <div class="steps">
+      <div class="step reveal"><div class="step__num"></div><h3>Share your brief</h3><p>Tell us the products, market, pack sizes and label language you need.</p></div>
+      <div class="step reveal"><div class="step__num"></div><h3>Recipe &amp; samples</h3><p>Choose from our range or send your own recipe — we prepare samples for approval.</p></div>
+      <div class="step reveal"><div class="step__num"></div><h3>Label &amp; pack</h3><p>Your brand, your language and the right format for retail or food service.</p></div>
+      <div class="step reveal"><div class="step__num"></div><h3>Produce &amp; ship</h3><p>Manufactured in certified facilities and dispatched within agreed timelines.</p></div>
     </div>
   </div>
 </section>
 {cta_band()}
 """
-    return head("Services — Private Label & Export | Adhvik Fine Foods LLP", "Private label, multilingual product labels (English, French, Arabic), customised products and HORECA food-service packs from Adhvik Fine Foods LLP.", "services.html") + body + footer()
+    return head("Offerings — Private Label & Export | Adhvik Fine Foods LLP", "Private label, multilingual product labels (English, French, Arabic), customised products and HORECA food-service packs from Adhvik Fine Foods LLP.", "offerings.html") + body + footer()
 
 
 # ================================================================ CONTACT
@@ -671,7 +772,7 @@ def page_contact():
 <section class="page-hero">
   <div class="page-hero__bg"><img src="assets/img/fresh-produce.webp" alt=""></div>
   <div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact Us</span></nav>
     <span class="eyebrow">Contact us</span>
     <h1>Let's talk about your next shipment</h1>
     <p>Share a few details and our export team will get back to you with samples, pricing and timelines.</p>
@@ -683,13 +784,8 @@ def page_contact():
     <aside class="info-card reveal">
       <h2>Adhvik Fine Foods LLP</h2>
       <p>Exporters &amp; Representatives</p>
-      <ul class="info-list">
-        <li><span class="info-list__icon">{I['pin']}</span><div><strong>Office</strong><address>{'<br>'.join(ADDRESS_LINES)}</address></div></li>
-        <li><span class="info-list__icon">{I['globe']}</span><div><strong>We serve</strong><span>Importers, distributors, retailers and food-service businesses worldwide</span></div></li>
-        <li><span class="info-list__icon">{I['lang']}</span><div><strong>Label languages</strong><span>English, French &amp; Arabic — more on volume</span></div></li>
-      </ul>
-      <div class="map-frame"><iframe title="Map showing Adhvik Fine Foods LLP, Darya Ganj, New Delhi" src="{MAPS_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-      <p style="margin:1.1rem 0 0;position:relative;z-index:1"><a class="btn btn--light btn--sm" href="{MAPS_URL}" target="_blank" rel="noopener">Get directions {I['external']}</a></p>
+      {info_list()}
+      {map_block()}
     </aside>
 
     <div class="form-card reveal">
@@ -728,7 +824,17 @@ def page_404():
     return head("Page not found — Adhvik Fine Foods LLP", "Page not found.", "") + body + footer()
 
 
-for name, fn in [("index.html", page_home), ("products.html", page_products), ("services.html", page_services), ("contact.html", page_contact), ("404.html", page_404)]:
-    (OUT / name).write_text(fn(), encoding="utf-8")
-    print("wrote", name)
-print("total products:", TOTAL)
+# The old address keeps working: links and bookmarks to services.html land on the new page.
+REDIRECT = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Offerings — Adhvik Fine Foods LLP</title>
+<link rel="canonical" href="offerings.html"><script>location.replace("offerings.html" + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0; url=offerings.html"></noscript></head>
+<body><a href="offerings.html">Go to Offerings</a></body></html>
+"""
+
+if __name__ == "__main__":
+    for name, fn in [("index.html", page_home), ("about.html", page_about), ("products.html", page_products), ("offerings.html", page_offerings), ("contact.html", page_contact), ("404.html", page_404)]:
+        (OUT / name).write_text(fn(), encoding="utf-8")
+        print("wrote", name)
+    print("total products:", TOTAL)
+    (OUT / "services.html").write_text(REDIRECT, encoding="utf-8")

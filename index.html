@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="assets/img/logo-mark.png">
   <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=202612180120">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612260900">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -26,59 +26,24 @@
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a><a href="products.html">Products</a><a href="services.html">Services</a><a href="contact.html">Contact</a>
-      <a class="btn btn--line btn--sm" href="services.html#private-label" data-enquire="Private label" data-category="Private label" data-trigger="Header — Private label button">Private label</a>
+      <a href="index.html" aria-current="page">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a><a href="offerings.html">Offerings</a><a href="contact.html">Contact Us</a>
+      <a class="btn btn--line btn--sm" href="offerings.html#private-label" data-enquire="Private label" data-category="Private label" data-trigger="Header — Private label button">Private label</a>
       <a class="btn btn--primary btn--sm" href="contact.html" data-enquire="" data-trigger="Header — Request a quote">Request a quote</a>
     </nav>
   </div>
 </header>
 <main id="main">
 
-<section class="hero">
-  <div class="container hero__grid">
-    <div class="hero__copy">
-      <p class="eyebrow">Exporters &amp; Representatives · New Delhi</p>
-      <h1>The taste of India, <em>bottled for the world.</em></h1>
-      <p class="hero__lead">Sauces, chutneys, pickles, cooking pastes, honey and syrups for importers, retailers and food-service partners worldwide — under your brand or ours.</p>
-      <div class="hero__ctas">
-        <a class="btn btn--primary" href="#availability">View price list</a>
-        <a class="link-arrow" href="products.html">Explore the catalogue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
+<section class="banner">
+  <img class="banner__bg" src="assets/img/hero-produce.webp" alt="" fetchpriority="high">
+  <div class="container banner__copy">
+    <p class="eyebrow">Exporters &amp; Representatives · New Delhi</p>
+    <h1>The taste of India, <em>bottled for the world.</em></h1>
+    <p class="hero__lead">Sauces, chutneys, pickles, cooking pastes, honey and syrups for importers, retailers and food-service partners worldwide — under your brand or ours.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--primary" href="products.html">Explore our products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--line" href="assets/adhvik-fine-foods-catalogue.pdf" download>Download catalogue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a>
     </div>
-    <figure class="hero__media">
-      <img src="assets/img/spice-market.webp" alt="Colourful Indian spices" fetchpriority="high">
-      <figcaption>11 categories · 58+ products · 8 g to 5 kg packs</figcaption>
-    </figure>
-  </div>
-  <div class="container hero__trust">
-    <span>Made in certified facilities</span>
-    <div><img src="assets/img/cert-brc.png" alt="BRC Global Standards" loading="lazy"><img src="assets/img/cert-fssc-22000.png" alt="FSSC 22000" loading="lazy"><img src="assets/img/cert-iso-22000.png" alt="ISO 22000 Food Safety" loading="lazy"><img src="assets/img/cert-iso-9001-sgs.png" alt="ISO 9001 (SGS)" loading="lazy"><img src="assets/img/cert-fssai.png" alt="FSSAI" loading="lazy"><img src="assets/img/cert-apeda.png" alt="APEDA" loading="lazy"></div>
-  </div>
-</section>
-
-<section class="section section--tight price-section" id="availability">
-  <div class="container">
-    <div class="price-head reveal">
-      <div>
-        <span class="eyebrow">Immediate availability</span>
-        <h2>Ready-to-ship price list</h2>
-        <p>Carton prices for our most-requested packs. All prices are inclusive of GST and FOR delivered.</p>
-      </div>
-      <label class="price-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <span class="sr-only">Search products</span>
-        <input type="search" id="price-search" placeholder="Search products…" autocomplete="off">
-      </label>
-    </div>
-    <div class="price-tabs" role="toolbar" aria-label="Filter price list"><button class="chip" type="button" data-ptab="all" aria-pressed="true">All</button><button class="chip" type="button" data-ptab="chinese-sauces" aria-pressed="false">Chinese Sauces</button><button class="chip" type="button" data-ptab="specialised-sauces" aria-pressed="false">Specialised Sauces</button><button class="chip" type="button" data-ptab="hot-sauces-dips" aria-pressed="false">Hot Sauces & Dips</button><button class="chip" type="button" data-ptab="indian-chutneys" aria-pressed="false">Authentic Indian Chutneys</button><button class="chip" type="button" data-ptab="mango-chutney" aria-pressed="false">Mango Chutney & Pickles</button><button class="chip" type="button" data-ptab="cooking-paste" aria-pressed="false">Cooking Pastes</button><button class="chip" type="button" data-ptab="honey" aria-pressed="false">Honey</button><button class="chip" type="button" data-ptab="fruit-syrups" aria-pressed="false">Syrups</button></div>
-    <div class="price-table-wrap reveal">
-      <table class="price-table">
-        <thead><tr><th scope="col">S.No</th><th scope="col">Product name</th><th scope="col">Primary pack</th><th scope="col">Carton size</th><th scope="col" class="c-num">Offered price</th><th scope="col" class="c-num">MRP</th><th scope="col" class="c-num">GST</th><th scope="col"><span class="sr-only">Enquire</span></th></tr></thead>
-        <tbody><tr class="price-cat" data-pcat="chinese-sauces"><th colspan="8" scope="colgroup">Chinese Sauces</th></tr><tr data-pcat="chinese-sauces" data-name="tomato ketchup sachet 10 g"><td class="c-no" data-l="S.No">1</td><td class="c-name" data-l="Product">Tomato Ketchup Sachet 10 g</td><td data-l="Primary pack">Laminate sachet</td><td data-l="Carton size">1000 × 10 g</td><td class="c-num c-price" data-l="Offered price">₹0.75</td><td class="c-num c-mrp" data-l="MRP"><s>₹1.00</s> <span class="off">25% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Tomato+Ketchup+Sachet+10+g" data-enquire="Tomato Ketchup Sachet 10 g" data-category="Chinese Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="chinese-sauces" data-name="tomato ketchup 1 kg"><td class="c-no" data-l="S.No">2</td><td class="c-name" data-l="Product">Tomato Ketchup 1 kg</td><td data-l="Primary pack">PET bottle</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹82.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹135.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Tomato+Ketchup+1+kg" data-enquire="Tomato Ketchup 1 kg" data-category="Chinese Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="chinese-sauces" data-name="tomato ketchup 5 kg"><td class="c-no" data-l="S.No">3</td><td class="c-name" data-l="Product">Tomato Ketchup 5 kg</td><td data-l="Primary pack">HDPE jerry can</td><td data-l="Carton size">4 × 5 kg</td><td class="c-num c-price" data-l="Offered price">₹365.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹520.00</s> <span class="off">30% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Tomato+Ketchup+5+kg" data-enquire="Tomato Ketchup 5 kg" data-category="Chinese Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="chinese-sauces" data-name="green chilli sauce 1 kg"><td class="c-no" data-l="S.No">4</td><td class="c-name" data-l="Product">Green Chilli Sauce 1 kg</td><td data-l="Primary pack">PET bottle</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹70.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹115.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Green+Chilli+Sauce+1+kg" data-enquire="Green Chilli Sauce 1 kg" data-category="Chinese Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="chinese-sauces" data-name="red chilli sauce 1 kg"><td class="c-no" data-l="S.No">5</td><td class="c-name" data-l="Product">Red Chilli Sauce 1 kg</td><td data-l="Primary pack">PET bottle</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹72.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹118.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Red+Chilli+Sauce+1+kg" data-enquire="Red Chilli Sauce 1 kg" data-category="Chinese Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="chinese-sauces" data-name="soya sauce 1 kg"><td class="c-no" data-l="S.No">6</td><td class="c-name" data-l="Product">Soya Sauce 1 kg</td><td data-l="Primary pack">PET bottle</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹65.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹105.00</s> <span class="off">38% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Soya+Sauce+1+kg" data-enquire="Soya Sauce 1 kg" data-category="Chinese Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="chinese-sauces" data-name="manchurian sauce 1 kg"><td class="c-no" data-l="S.No">7</td><td class="c-name" data-l="Product">Manchurian Sauce 1 kg</td><td data-l="Primary pack">Pouch</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹95.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹160.00</s> <span class="off">41% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Manchurian+Sauce+1+kg" data-enquire="Manchurian Sauce 1 kg" data-category="Chinese Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr class="price-cat" data-pcat="specialised-sauces"><th colspan="8" scope="colgroup">Specialised Sauces</th></tr><tr data-pcat="specialised-sauces" data-name="schezwan sauce 400 g"><td class="c-no" data-l="S.No">1</td><td class="c-name" data-l="Product">Schezwan Sauce 400 g</td><td data-l="Primary pack">Multi-layer bottle</td><td data-l="Carton size">24 × 400 g</td><td class="c-num c-price" data-l="Offered price">₹68.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹120.00</s> <span class="off">43% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Schezwan+Sauce+400+g" data-enquire="Schezwan Sauce 400 g" data-category="Specialised Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="specialised-sauces" data-name="schezwan sauce 1 kg"><td class="c-no" data-l="S.No">2</td><td class="c-name" data-l="Product">Schezwan Sauce 1 kg</td><td data-l="Primary pack">Pouch</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹140.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹230.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Schezwan+Sauce+1+kg" data-enquire="Schezwan Sauce 1 kg" data-category="Specialised Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="specialised-sauces" data-name="peri peri garlic sauce 1 kg"><td class="c-no" data-l="S.No">3</td><td class="c-name" data-l="Product">Peri Peri Garlic Sauce 1 kg</td><td data-l="Primary pack">Pouch</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹165.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹270.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Peri+Peri+Garlic+Sauce+1+kg" data-enquire="Peri Peri Garlic Sauce 1 kg" data-category="Specialised Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="specialised-sauces" data-name="barbecue sauce 1 kg"><td class="c-no" data-l="S.No">4</td><td class="c-name" data-l="Product">Barbecue Sauce 1 kg</td><td data-l="Primary pack">PET bottle</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹155.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹250.00</s> <span class="off">38% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Barbecue+Sauce+1+kg" data-enquire="Barbecue Sauce 1 kg" data-category="Specialised Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="specialised-sauces" data-name="sweet chilli sauce 1 kg"><td class="c-no" data-l="S.No">5</td><td class="c-name" data-l="Product">Sweet Chilli Sauce 1 kg</td><td data-l="Primary pack">PET bottle</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹130.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹215.00</s> <span class="off">40% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Sweet+Chilli+Sauce+1+kg" data-enquire="Sweet Chilli Sauce 1 kg" data-category="Specialised Sauces" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr class="price-cat" data-pcat="hot-sauces-dips"><th colspan="8" scope="colgroup">Hot Sauces & Dips</th></tr><tr data-pcat="hot-sauces-dips" data-name="pizza pasta sauce 1 kg"><td class="c-no" data-l="S.No">1</td><td class="c-name" data-l="Product">Pizza Pasta Sauce 1 kg</td><td data-l="Primary pack">Pouch</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹110.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹180.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Pizza+Pasta+Sauce+1+kg" data-enquire="Pizza Pasta Sauce 1 kg" data-category="Hot Sauces &amp; Dips" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="hot-sauces-dips" data-name="chilli garlic sauce 1 kg"><td class="c-no" data-l="S.No">2</td><td class="c-name" data-l="Product">Chilli Garlic Sauce 1 kg</td><td data-l="Primary pack">Pouch</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹120.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹195.00</s> <span class="off">38% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Chilli+Garlic+Sauce+1+kg" data-enquire="Chilli Garlic Sauce 1 kg" data-category="Hot Sauces &amp; Dips" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="hot-sauces-dips" data-name="hot jalapeño sauce (green) 1 kg"><td class="c-no" data-l="S.No">3</td><td class="c-name" data-l="Product">Hot Jalapeño Sauce (Green) 1 kg</td><td data-l="Primary pack">PET bottle</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹175.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹285.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Hot+Jalapeño+Sauce+(Green)+1+kg" data-enquire="Hot Jalapeño Sauce (Green) 1 kg" data-category="Hot Sauces &amp; Dips" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr class="price-cat" data-pcat="indian-chutneys"><th colspan="8" scope="colgroup">Authentic Indian Chutneys</th></tr><tr data-pcat="indian-chutneys" data-name="khatti meethi chutney sachet 15 g"><td class="c-no" data-l="S.No">1</td><td class="c-name" data-l="Product">Khatti Meethi Chutney Sachet 15 g</td><td data-l="Primary pack">Laminate sachet</td><td data-l="Carton size">800 × 15 g</td><td class="c-num c-price" data-l="Offered price">₹1.40</td><td class="c-num c-mrp" data-l="MRP"><s>₹2.00</s> <span class="off">30% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Khatti+Meethi+Chutney+Sachet+15+g" data-enquire="Khatti Meethi Chutney Sachet 15 g" data-category="Authentic Indian Chutneys" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="indian-chutneys" data-name="dhania pudina chutney sachet 15 g"><td class="c-no" data-l="S.No">2</td><td class="c-name" data-l="Product">Dhania Pudina Chutney Sachet 15 g</td><td data-l="Primary pack">Laminate sachet</td><td data-l="Carton size">800 × 15 g</td><td class="c-num c-price" data-l="Offered price">₹1.40</td><td class="c-num c-mrp" data-l="MRP"><s>₹2.00</s> <span class="off">30% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Dhania+Pudina+Chutney+Sachet+15+g" data-enquire="Dhania Pudina Chutney Sachet 15 g" data-category="Authentic Indian Chutneys" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="indian-chutneys" data-name="date tamarind chutney 1 kg"><td class="c-no" data-l="S.No">3</td><td class="c-name" data-l="Product">Date Tamarind Chutney 1 kg</td><td data-l="Primary pack">Pouch</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹120.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹195.00</s> <span class="off">38% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Date+Tamarind+Chutney+1+kg" data-enquire="Date Tamarind Chutney 1 kg" data-category="Authentic Indian Chutneys" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="indian-chutneys" data-name="bhelpuri chutney 5 kg"><td class="c-no" data-l="S.No">4</td><td class="c-name" data-l="Product">Bhelpuri Chutney 5 kg</td><td data-l="Primary pack">HDPE jerry can</td><td data-l="Carton size">4 × 5 kg</td><td class="c-num c-price" data-l="Offered price">₹520.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹780.00</s> <span class="off">33% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Bhelpuri+Chutney+5+kg" data-enquire="Bhelpuri Chutney 5 kg" data-category="Authentic Indian Chutneys" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr class="price-cat" data-pcat="mango-chutney"><th colspan="8" scope="colgroup">Mango Chutney & Pickles</th></tr><tr data-pcat="mango-chutney" data-name="mango chutney (sweet &amp; tangy) 400 g"><td class="c-no" data-l="S.No">1</td><td class="c-name" data-l="Product">Mango Chutney (Sweet &amp; Tangy) 400 g</td><td data-l="Primary pack">Glass jar</td><td data-l="Carton size">24 × 400 g</td><td class="c-num c-price" data-l="Offered price">₹85.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹150.00</s> <span class="off">43% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Mango+Chutney+(Sweet+&amp;+Tangy)+400+g" data-enquire="Mango Chutney (Sweet &amp; Tangy) 400 g" data-category="Mango Chutney &amp; Pickles" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="mango-chutney" data-name="mixed pickle cup 15 g"><td class="c-no" data-l="S.No">2</td><td class="c-name" data-l="Product">Mixed Pickle Cup 15 g</td><td data-l="Primary pack">Portion cup</td><td data-l="Carton size">500 × 15 g</td><td class="c-num c-price" data-l="Offered price">₹2.10</td><td class="c-num c-mrp" data-l="MRP"><s>₹3.00</s> <span class="off">30% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Mixed+Pickle+Cup+15+g" data-enquire="Mixed Pickle Cup 15 g" data-category="Mango Chutney &amp; Pickles" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="mango-chutney" data-name="mango pickle 800 g"><td class="c-no" data-l="S.No">3</td><td class="c-name" data-l="Product">Mango Pickle 800 g</td><td data-l="Primary pack">PET jar</td><td data-l="Carton size">12 × 800 g</td><td class="c-num c-price" data-l="Offered price">₹115.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹190.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Mango+Pickle+800+g" data-enquire="Mango Pickle 800 g" data-category="Mango Chutney &amp; Pickles" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr class="price-cat" data-pcat="cooking-paste"><th colspan="8" scope="colgroup">Cooking Pastes</th></tr><tr data-pcat="cooking-paste" data-name="ginger garlic paste 1 kg"><td class="c-no" data-l="S.No">1</td><td class="c-name" data-l="Product">Ginger Garlic Paste 1 kg</td><td data-l="Primary pack">Pouch</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹88.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹145.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Ginger+Garlic+Paste+1+kg" data-enquire="Ginger Garlic Paste 1 kg" data-category="Cooking Pastes" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="cooking-paste" data-name="tomato makhni 1 kg"><td class="c-no" data-l="S.No">2</td><td class="c-name" data-l="Product">Tomato Makhni 1 kg</td><td data-l="Primary pack">Pouch</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹150.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹245.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Tomato+Makhni+1+kg" data-enquire="Tomato Makhni 1 kg" data-category="Cooking Pastes" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="cooking-paste" data-name="bhuna masala 1 kg"><td class="c-no" data-l="S.No">3</td><td class="c-name" data-l="Product">Bhuna Masala 1 kg</td><td data-l="Primary pack">Pouch</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹160.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹260.00</s> <span class="off">38% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Bhuna+Masala+1+kg" data-enquire="Bhuna Masala 1 kg" data-category="Cooking Pastes" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr class="price-cat" data-pcat="honey"><th colspan="8" scope="colgroup">Honey</th></tr><tr data-pcat="honey" data-name="honey tub 8 g"><td class="c-no" data-l="S.No">1</td><td class="c-name" data-l="Product">Honey Tub 8 g</td><td data-l="Primary pack">Tub-style sachet</td><td data-l="Carton size">500 × 8 g</td><td class="c-num c-price" data-l="Offered price">₹3.20</td><td class="c-num c-mrp" data-l="MRP"><s>₹5.00</s> <span class="off">36% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Honey+Tub+8+g" data-enquire="Honey Tub 8 g" data-category="Honey" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="honey" data-name="honey pot 15 g"><td class="c-no" data-l="S.No">2</td><td class="c-name" data-l="Product">Honey Pot 15 g</td><td data-l="Primary pack">Portion pot</td><td data-l="Carton size">400 × 15 g</td><td class="c-num c-price" data-l="Offered price">₹5.50</td><td class="c-num c-mrp" data-l="MRP"><s>₹8.00</s> <span class="off">31% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Honey+Pot+15+g" data-enquire="Honey Pot 15 g" data-category="Honey" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="honey" data-name="honey 1 kg"><td class="c-no" data-l="S.No">3</td><td class="c-name" data-l="Product">Honey 1 kg</td><td data-l="Primary pack">Glass jar</td><td data-l="Carton size">12 × 1 kg</td><td class="c-num c-price" data-l="Offered price">₹320.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹480.00</s> <span class="off">33% off</span></td><td class="c-num" data-l="GST">5%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Honey+1+kg" data-enquire="Honey 1 kg" data-category="Honey" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr class="price-cat" data-pcat="fruit-syrups"><th colspan="8" scope="colgroup">Syrups</th></tr><tr data-pcat="fruit-syrups" data-name="blue curaçao syrup 750 ml"><td class="c-no" data-l="S.No">1</td><td class="c-name" data-l="Product">Blue Curaçao Syrup 750 ml</td><td data-l="Primary pack">PET bottle</td><td data-l="Carton size">12 × 750 ml</td><td class="c-num c-price" data-l="Offered price">₹210.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹340.00</s> <span class="off">38% off</span></td><td class="c-num" data-l="GST">18%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Blue+Curaçao+Syrup+750+ml" data-enquire="Blue Curaçao Syrup 750 ml" data-category="Syrups" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="fruit-syrups" data-name="mint mojito syrup 750 ml"><td class="c-no" data-l="S.No">2</td><td class="c-name" data-l="Product">Mint Mojito Syrup 750 ml</td><td data-l="Primary pack">PET bottle</td><td data-l="Carton size">12 × 750 ml</td><td class="c-num c-price" data-l="Offered price">₹210.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹340.00</s> <span class="off">38% off</span></td><td class="c-num" data-l="GST">18%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Mint+Mojito+Syrup+750+ml" data-enquire="Mint Mojito Syrup 750 ml" data-category="Syrups" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="fruit-syrups" data-name="peach ice tea syrup 750 ml"><td class="c-no" data-l="S.No">3</td><td class="c-name" data-l="Product">Peach Ice Tea Syrup 750 ml</td><td data-l="Primary pack">PET bottle</td><td data-l="Carton size">12 × 750 ml</td><td class="c-num c-price" data-l="Offered price">₹220.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹360.00</s> <span class="off">39% off</span></td><td class="c-num" data-l="GST">18%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Peach+Ice+Tea+Syrup+750+ml" data-enquire="Peach Ice Tea Syrup 750 ml" data-category="Syrups" data-trigger="Price list — Enquire button">Enquire</a></td></tr><tr data-pcat="fruit-syrups" data-name="hazelnut coffee syrup 750 ml"><td class="c-no" data-l="S.No">4</td><td class="c-name" data-l="Product">Hazelnut Coffee Syrup 750 ml</td><td data-l="Primary pack">Glass bottle</td><td data-l="Carton size">6 × 750 ml</td><td class="c-num c-price" data-l="Offered price">₹290.00</td><td class="c-num c-mrp" data-l="MRP"><s>₹450.00</s> <span class="off">36% off</span></td><td class="c-num" data-l="GST">18%</td><td class="c-act"><a class="btn btn--line btn--xs" href="contact.html?interest=Hazelnut+Coffee+Syrup+750+ml" data-enquire="Hazelnut Coffee Syrup 750 ml" data-category="Syrups" data-trigger="Price list — Enquire button">Enquire</a></td></tr></tbody>
-      </table>
-      <p class="price-empty" hidden>No products match your search. <button type="button" class="link-btn" data-enquire="" data-trigger="Price list — search with no results">Ask us about it</button></p>
-    </div>
-    <p class="price-note"><strong>Sample prices</strong> shown for illustration only — final prices, MOQs and export (FOB/CIF) quotes on request. 32 products listed.</p>
   </div>
 </section>
 
@@ -90,177 +55,72 @@
       <h2>Delectable Indian food, <em>delivered globally</em></h2>
       <p>At Adhvik Fine Foods LLP, we aim to deliver the delectable range of Indian food products to the world. From our base in New Delhi we work as exporters and representatives — connecting certified Indian manufacturing with importers, distributors, retailers and food-service businesses abroad.</p>
       <p>Whether you need a ready range under our label, your own private-label brand, or a product built to your recipe, we handle it end to end — including labels in the language of your market.</p>
-      <div class="stats">
-        <div class="stat"><div class="stat__num">11</div><p class="stat__label">Product categories</p></div>
-        <div class="stat"><div class="stat__num">58<sup>+</sup></div><p class="stat__label">Sauces, chutneys, pastes &amp; syrups</p></div>
-        <div class="stat"><div class="stat__num">8 g<sup>→</sup>5 kg</div><p class="stat__label">From single-serve sachets to catering packs</p></div>
-        <div class="stat"><div class="stat__num">3<sup>+</sup></div><p class="stat__label">Label languages: English, French &amp; Arabic</p></div>
-      </div>
+      <p style="margin-top:1.8rem"><a class="link-arrow" href="about.html">More about us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
   </div>
 </section>
 
-<section class="section section--sage" id="what-we-do">
+<section class="section section--sage" id="featured">
   <div class="container">
-    <div class="section-head reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem;max-width:none">
-      <div style="max-width:640px">
-        <span class="eyebrow">Work we do</span>
-        <h2>One partner from recipe to retail shelf</h2>
-        <p>Flexible export services built around your brand, your market and your volumes.</p>
-      </div>
-      <a class="btn btn--navy" href="services.html">All services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-    <div class="cards-4"><article class="service-card reveal"><div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>Private Label</h3><p>We deliver under <strong>your</strong> brand — your label, your identity, our proven recipes and production.</p></article><article class="service-card reveal"><div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.6 3.4 2.6 6.2 5.5 7.6M11 5c-.8 4-3.4 7.2-7 8.5"/><path d="M13 21l4-9 4 9M14.5 17.8h5"/></svg></div><h3>Multilingual Labels</h3><p>Product labels available in English, French &amp; Arabic. Based on volumes, we print labels in other languages too.</p></article><article class="service-card reveal"><div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.2 15h9.6"/></svg></div><h3>Customised Products</h3><p>We develop customised products to the buyer's own recipes, within specified timelines.</p></article><article class="service-card reveal"><div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14.5A4 4 0 0 1 7.2 6.7a5 5 0 0 1 9.6 0A4 4 0 0 1 18 14.5V20H6z"/><path d="M6 17h12"/></svg></div><h3>Food Services (HORECA)</h3><p>Pack sizes built for hotels, restaurants and caterers — sachets, 1 kg pouches, PET, HDPE &amp; glass bottles.</p></article></div>
-  </div>
-</section>
-
-<section class="section" id="private-label">
-  <div class="container pl-band">
-    <figure class="pl-band__media reveal"><img src="assets/img/pickles.webp" alt="Branded portion cups of mixed vegetable pickle" loading="lazy"></figure>
-    <div class="reveal">
-      <span class="eyebrow">Private label</span>
-      <h2>Launch your own brand of <em>Indian sauces &amp; chutneys.</em></h2>
-      <p>Pick from our 11-category range or share your own recipe. We produce, pack and label it under your brand — ready for your shelves or kitchens.</p>
-      <ul class="pl-points">
-        <li>Your brand on every pack</li>
-        <li>Labels in English, French &amp; Arabic</li>
-        <li>Your recipe, or ours</li>
-        <li>8 g sachets to 5 kg packs</li>
-      </ul>
-      <div class="pl-actions">
-        <a class="btn btn--primary" href="contact.html?interest=Private+label" data-enquire="Private label" data-category="Private label" data-trigger="Home — Private label banner">Start your private label <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="link-arrow" href="services.html#private-label">How it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="slides-head reveal">
+      <div><span class="eyebrow">Featured products</span><h2>A taste of our range</h2></div>
+      <div class="slides-nav" hidden>
+        <button type="button" data-slide="pause" aria-pressed="false">Pause</button>
+        <button type="button" data-slide="prev" aria-label="Previous product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" data-slide="next" aria-label="Next product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
+    <ul class="slides" tabindex="0" aria-label="Featured products"><li class="slide" aria-label="1 of 8">
+        <a class="slide__img" href="products.html#specialised-sauces" tabindex="-1" aria-hidden="true"><img src="assets/img/specialised-sauces.webp" alt="" class="is-tall"></a>
+        <div class="slide__text"><h3>Specialised Sauces</h3><p>From smoky barbecue to fiery peri peri.</p><a class="link-arrow" href="products.html#specialised-sauces">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li><li class="slide" aria-label="2 of 8">
+        <a class="slide__img" href="products.html#indian-chutneys" tabindex="-1" aria-hidden="true"><img src="assets/img/indian-chutneys.webp" alt="" loading="lazy"></a>
+        <div class="slide__text"><h3>Authentic Indian Chutneys</h3><p>The perfect partner for samosas, chaat and snacks.</p><a class="link-arrow" href="products.html#indian-chutneys">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li><li class="slide" aria-label="3 of 8">
+        <a class="slide__img" href="products.html#hot-sauces-dips" tabindex="-1" aria-hidden="true"><img src="assets/img/hot-sauces-dips.webp" alt="" loading="lazy"></a>
+        <div class="slide__text"><h3>Hot Sauces &amp; Dips</h3><p>Pizzeria-style bases and jalapeño heat.</p><a class="link-arrow" href="products.html#hot-sauces-dips">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li><li class="slide" aria-label="4 of 8">
+        <a class="slide__img" href="products.html#pickles" tabindex="-1" aria-hidden="true"><img src="assets/img/pickles.webp" alt="" loading="lazy"></a>
+        <div class="slide__text"><h3>Pickles</h3><p>Traditional Indian achaar, from portion cups to family-size jars.</p><a class="link-arrow" href="products.html#pickles">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li><li class="slide" aria-label="5 of 8">
+        <a class="slide__img" href="products.html#mango-chutney" tabindex="-1" aria-hidden="true"><img src="assets/img/mango-chutney.webp" alt="" loading="lazy"></a>
+        <div class="slide__text"><h3>Mango Based Chutney</h3><p>Sweet, tangy and hot mango preserves.</p><a class="link-arrow" href="products.html#mango-chutney">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li><li class="slide" aria-label="6 of 8">
+        <a class="slide__img" href="products.html#cooking-paste" tabindex="-1" aria-hidden="true"><img src="assets/img/cooking-paste.webp" alt="" loading="lazy"></a>
+        <div class="slide__text"><h3>Cooking Pastes</h3><p>Ready-to-cook bases that save prep time.</p><a class="link-arrow" href="products.html#cooking-paste">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li><li class="slide" aria-label="7 of 8">
+        <a class="slide__img" href="products.html#honey" tabindex="-1" aria-hidden="true"><img src="assets/img/honey.webp" alt="" loading="lazy"></a>
+        <div class="slide__text"><h3>Honey</h3><p>Portion packs for hotels, airlines and cafés, plus 1 kg jars.</p><a class="link-arrow" href="products.html#honey">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li><li class="slide" aria-label="8 of 8">
+        <a class="slide__img" href="products.html#fruit-syrups" tabindex="-1" aria-hidden="true"><img src="assets/img/fruit-syrups.webp" alt="" loading="lazy"></a>
+        <div class="slide__text"><h3>Fruit Syrups</h3><p>Vibrant syrups for mocktails, shakes and desserts.</p><a class="link-arrow" href="products.html#fruit-syrups">View range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </li></ul>
   </div>
 </section>
 
-<section class="section" id="range">
-  <div class="container">
-    <div class="section-head section-head--center reveal">
-      <span class="eyebrow">Our range</span>
-      <h2>Eleven categories. One trusted source.</h2>
-      <p>Explore the full Adhvik Fine Foods catalogue — every range is available for private label.</p>
-    </div>
-    <div class="cat-grid"><a class="cat-card cat-card--wide reveal" href="products.html#specialised-sauces">
-  <div class="cat-card__img"><img src="assets/img/specialised-sauces.webp" alt="Specialised Sauces" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>8 products</span><span>400 g · 1 kg</span></div>
-    <h3>Specialised Sauces</h3>
-    <p>Signature global and Indo-Chinese sauces — from smoky barbecue to fiery peri peri — ready for retail shelves and restaurant kitchens.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a><a class="cat-card cat-card--wide reveal" href="products.html#hot-sauces-dips">
-  <div class="cat-card__img"><img src="assets/img/hot-sauces-dips.webp" alt="Hot Sauces & Dips" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>7 products</span><span>1 kg</span></div>
-    <h3>Hot Sauces & Dips</h3>
-    <p>Pizzeria-style bases and jalapeño heat in three styles — built for quick-service kitchens and food-service volumes.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a><a class="cat-card reveal" href="products.html#chinese-sauces">
-  <div class="cat-card__img"><img src="assets/img/chinese-sauces.webp" alt="Chinese Sauces" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>7 products</span><span>10 g · 40 g · 1 kg · 5 kg</span></div>
-    <h3>Chinese Sauces</h3>
-    <p>The everyday Indo-Chinese essentials, from single-serve sachets to 5 kg catering packs.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a><a class="cat-card reveal" href="products.html#indian-chutneys">
-  <span class="cat-card__flag">Jain option</span><div class="cat-card__img"><img src="assets/img/indian-chutneys.webp" alt="Authentic Indian Chutneys" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>5 products</span><span>15 g · 400 g · 1 kg · 5 kg</span></div>
-    <h3>Authentic Indian Chutneys</h3>
-    <p>Classic street-food chutneys made the traditional way — the perfect partner for samosas, chaat and snacks.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a><a class="cat-card reveal" href="products.html#mango-chutney">
-  <div class="cat-card__img"><img src="assets/img/mango-chutney.webp" alt="Mango Based Chutney" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>4 products</span><span>400 g · 1 kg</span></div>
-    <h3>Mango Based Chutney</h3>
-    <p>Sweet, tangy and hot mango preserves — a much-loved Indian accompaniment for every table.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a><a class="cat-card reveal" href="products.html#pickles">
-  <div class="cat-card__img"><img src="assets/img/pickles.webp" alt="Pickles" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>4 products</span><span>15 g · 300 g · 400 g · 800 g</span></div>
-    <h3>Pickles</h3>
-    <p>Traditional Indian achaar in portion cups through to family-size jars.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a><a class="cat-card reveal" href="products.html#cooking-paste">
-  <div class="cat-card__img"><img src="assets/img/cooking-paste.webp" alt="Cooking Pastes" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>8 products</span><span>1 kg</span></div>
-    <h3>Cooking Pastes</h3>
-    <p>Ready-to-cook bases that save prep time in busy kitchens while keeping authentic Indian flavour.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a><a class="cat-card reveal" href="products.html#honey">
-  <div class="cat-card__img"><img src="assets/img/honey.webp" alt="Honey (Premium Quality)" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>3 pack formats</span><span>8 g · 15 g · 1 kg</span></div>
-    <h3>Honey (Premium Quality)</h3>
-    <p>Premium-quality honey in convenient portion packs for hotels, airlines and cafés, plus 1 kg glass jars.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a><a class="cat-card reveal" href="products.html#fruit-syrups">
-  <div class="cat-card__img"><img src="assets/img/fruit-syrups.webp" alt="Fruit Syrups" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>8 products</span><span>Sizes on request</span></div>
-    <h3>Fruit Syrups</h3>
-    <p>Vibrant syrups for mocktails, shakes, desserts and cafés — including Indian favourites like Rasmalai and Rose.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a><a class="cat-card reveal" href="products.html#ice-tea-syrup">
-  <div class="cat-card__img"><img src="assets/img/ice-tea-syrup.webp" alt="Ice Tea Syrups" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>3 products</span><span>Sizes on request</span></div>
-    <h3>Ice Tea Syrups</h3>
-    <p>Mix-and-serve iced-tea concentrates for cafés, QSR counters and beverage menus.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a><a class="cat-card reveal" href="products.html#coffee-syrup">
-  <div class="cat-card__img"><img src="assets/img/coffee-syrup.webp" alt="Coffee Syrups" loading="lazy"></div>
-  <div class="cat-card__body">
-    <div class="cat-card__meta"><span>3 products</span><span>Sizes on request</span></div>
-    <h3>Coffee Syrups</h3>
-    <p>The three café classics for lattes, cold coffees and frappés.</p>
-    <span class="link-arrow">Explore range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </div>
-</a></div>
-  </div>
-</section>
-
-<section class="section section--navy" id="pack-formats">
+<section class="section" id="why-choose-us">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Pack formats</span>
-      <h2>Sized for every channel</h2>
-      <p>From portion-controlled sachets for airlines and cafés to bulk packs for commercial kitchens.</p>
+      <span class="eyebrow">Why choose us</span>
+      <h2>One partner from recipe to retail shelf</h2>
+      <p>Flexible export services built around your brand, your market and your volumes.</p>
     </div>
-    <div class="packs">
-      <div class="pack reveal"><div class="pack__size">8–15<small>g</small></div><h3>Sachets, tubs &amp; pots</h3><p>Single-serve 10 g &amp; 15 g sachets, 8 g honey tubs and 15 g portion pots for food service.</p></div>
-      <div class="pack reveal"><div class="pack__size">400<small>g</small></div><h3>Retail bottles</h3><p>Multi-layer retail bottles ready for supermarket and grocery shelves.</p></div>
-      <div class="pack reveal"><div class="pack__size">1<small>kg</small></div><h3>Pouches, bottles &amp; jars</h3><p>1 kg pouches, PET, HDPE &amp; glass bottles, and glass honey jars for HORECA.</p></div>
-      <div class="pack reveal"><div class="pack__size">5<small>kg</small></div><h3>Catering packs</h3><p>Bulk packs of selected chutneys and Chinese sauces for high-volume kitchens.</p></div>
-    </div>
+    <div class="why-grid reveal"><article class="why-card"><div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/></svg></div><h3>Certified manufacturing</h3><p>Made in facilities certified to internationally recognised food-safety and quality standards.</p></article><article class="why-card"><div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>Your brand on every pack</h3><p>Your label, your identity, our proven recipes and production.</p></article><article class="why-card"><div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.2 15h9.6"/></svg></div><h3>Your recipe, or ours</h3><p>Pick from our range or send your own recipe, made within specified timelines.</p></article><article class="why-card"><div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.6 3.4 2.6 6.2 5.5 7.6M11 5c-.8 4-3.4 7.2-7 8.5"/><path d="M13 21l4-9 4 9M14.5 17.8h5"/></svg></div><h3>Labels in your language</h3><p>Labels in English, French &amp; Arabic, with other languages based on volumes.</p></article><article class="why-card"><div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14.5A4 4 0 0 1 7.2 6.7a5 5 0 0 1 9.6 0A4 4 0 0 1 18 14.5V20H6z"/><path d="M6 17h12"/></svg></div><h3>Sized for every channel</h3><p>From 8 g portion packs to 5 kg catering packs.</p></article><article class="why-card"><div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15l1.8 5h14.4L21 15H3z"/><path d="M6 15V9h12v6M9 9V5h6v4"/></svg></div><h3>One partner, end to end</h3><p>From recipe and samples to labelling, packing and dispatch.</p></article></div>
   </div>
 </section>
 
-<section class="section" id="process">
+<section class="section" id="faq">
   <div class="container">
     <div class="section-head section-head--center reveal">
-      <span class="eyebrow">How it works</span>
-      <h2>From enquiry to export</h2>
+      <span class="eyebrow">Good to know</span>
+      <h2>Frequently asked questions</h2>
     </div>
-    <div class="steps">
-      <div class="step reveal"><div class="step__num"></div><h3>Share your brief</h3><p>Tell us the products, market, pack sizes and label language you need.</p></div>
-      <div class="step reveal"><div class="step__num"></div><h3>Recipe &amp; samples</h3><p>Choose from our range or send your own recipe — we prepare samples for approval.</p></div>
-      <div class="step reveal"><div class="step__num"></div><h3>Label &amp; pack</h3><p>Your brand, your language and the right format for retail or food service.</p></div>
-      <div class="step reveal"><div class="step__num"></div><h3>Produce &amp; ship</h3><p>Manufactured in certified facilities and dispatched within agreed timelines.</p></div>
+    <div class="faq reveal">
+      <details><summary>Can you supply products under our own brand?</summary><p>Yes. Private label is at the heart of what we do — we deliver products under your brand, across any range in our catalogue.</p></details>
+      <details><summary>Which languages can you print labels in?</summary><p>Labels are available in English, French and Arabic. Based on volumes, we also undertake to print labels in other languages.</p></details>
+      <details><summary>Can you make a product to our own recipe?</summary><p>Yes. We undertake customised products as per the buyer's recipes, within specified timelines.</p></details>
+      <details><summary>Do you have Jain (no onion, no garlic) options?</summary><p>Yes — a Jain option is available for our authentic Indian chutney range.</p></details>
+      <details><summary>Are your manufacturing facilities certified?</summary><p>Yes. Our manufacturing facilities are certified, including BRC Global Standards, FSSC 22000, ISO 22000, ISO 9001, FSSAI and APEDA. See the <a class="link-arrow" style="display:inline" href="#certifications">certifications</a>.</p></details>
     </div>
   </div>
 </section>
@@ -276,18 +136,22 @@
   </div>
 </section>
 
-<section class="section section--cta">
-  <div class="container">
-    <div class="cta-band reveal">
-      <div style="position:relative;z-index:1">
-        <span class="eyebrow">Let's work together</span>
-        <h2>Your brand. Our kitchens. <em>Shipped worldwide.</em></h2>
-        <p>Tell us your market, pack size and label language — we'll come back with samples and a quotation.</p>
-      </div>
-      <div class="cta-band__actions">
-        <a class="btn btn--primary" href="contact.html" data-enquire="" data-trigger="Call to action — Start an enquiry">Start an enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="link-arrow link-arrow--light" href="products.html">Browse catalogue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
+<section class="section" id="contact-info">
+  <div class="container contact-grid contact-grid--home">
+    <div class="info-card reveal">
+      <span class="eyebrow">Contact info</span>
+      <h2>Talk to our export team</h2>
+      <ul class="info-list">
+        <li><span class="info-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></span><div><strong>Email</strong><span><a href="mailto:manasvin@naturin.co.in">manasvin@naturin.co.in</a></span></div></li>
+        <li><span class="info-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></span><div><strong>Phone</strong><span><a href="tel:+919625991897">+91 96259 91897</a></span></div></li>
+        <li><span class="info-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><strong>Office</strong><address>LG-5, Ganpati Bhawan,<br>4675/21 Ansari Road,<br>Darya Ganj, New Delhi – 110002<br>India</address></div></li>
+      </ul>
+      <a class="btn btn--primary" href="contact.html" data-enquire="" data-trigger="Home — Contact info">Send an enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="reveal" id="location">
+      <span class="eyebrow">Location</span>
+      <div class="map-frame"><iframe title="Map showing Adhvik Fine Foods LLP, Darya Ganj, New Delhi" src="https://maps.google.com/maps?q=Ganpati+Bhawan%2C+4675%2F21+Ansari+Road%2C+Darya+Ganj%2C+New+Delhi+110002&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <p style="margin:1.1rem 0 0"><a class="btn btn--light btn--sm" href="https://www.google.com/maps/search/?api=1&query=Ganpati+Bhawan%2C+4675%2F21+Ansari+Road%2C+Darya+Ganj%2C+New+Delhi+110002" target="_blank" rel="noopener">Get directions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
     </div>
   </div>
 </section>
@@ -306,11 +170,13 @@
         <h4>Company</h4>
         <nav class="footer-links" aria-label="Footer">
           <a href="index.html">Home</a>
-          <a href="index.html#about">About us</a>
-          <a href="services.html">Services</a>
-          <a href="services.html#pack-formats">Pack formats</a>
+          <a href="about.html">About us</a>
+          <a href="products.html">Products</a>
+          <a href="offerings.html">Offerings</a>
+          <a href="index.html#faq">FAQ</a>
           <a href="index.html#certifications">Certifications</a>
-          <a href="contact.html">Contact</a>
+          <a href="contact.html">Contact us</a>
+          <a href="assets/adhvik-fine-foods-catalogue.pdf" download>Download catalogue</a>
         </nav>
       </div>
       <div>
@@ -318,9 +184,11 @@
         <nav class="footer-links" aria-label="Product categories"><a href="products.html#specialised-sauces">Specialised Sauces</a><a href="products.html#hot-sauces-dips">Hot Sauces & Dips</a><a href="products.html#chinese-sauces">Chinese Sauces</a><a href="products.html#indian-chutneys">Authentic Indian Chutneys</a><a href="products.html#mango-chutney">Mango Based Chutney</a><a href="products.html#pickles">Pickles</a><a href="products.html#cooking-paste">Cooking Pastes</a><a href="products.html">View full catalogue</a></nav>
       </div>
       <div>
-        <h4>Visit us</h4>
+        <h4>Contact info</h4>
         <address>
           Adhvik Fine Foods LLP<br>LG-5, Ganpati Bhawan,<br>4675/21 Ansari Road,<br>Darya Ganj, New Delhi – 110002
+          <br><a href="mailto:manasvin@naturin.co.in">manasvin@naturin.co.in</a>
+          <br><a href="tel:+919625991897">+91 96259 91897</a>
           <br><a href="https://www.google.com/maps/search/?api=1&query=Ganpati+Bhawan%2C+4675%2F21+Ansari+Road%2C+Darya+Ganj%2C+New+Delhi+110002" target="_blank" rel="noopener">Open in Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
         </address>
       </div>
@@ -368,6 +236,6 @@
 </dialog>
 <a class="fab" href="contact.html" data-enquire="" data-trigger="Floating Contact us button" aria-label="Contact us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>Contact us</span></a>
 
-<script src="assets/js/main.js?v=202612180120" defer></script>
+<script src="assets/js/main.js?v=202612260900" defer></script>
 </body>
 </html>
